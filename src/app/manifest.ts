@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_DESCRIPTION } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -6,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Lectio Divina",
     short_name: "Lectio",
-    description: "Acompañante para la oración nocturna.",
+    description: SITE_DESCRIPTION,
     lang: "es",
     start_url: "/",
     display: "standalone",

@@ -1,6 +1,7 @@
 "use client";
 
 import { BookOpen, Music2, NotebookText, Undo2, UserRound } from "lucide-react";
+import { SiteFooter } from "@/components/site-footer";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { RowButton } from "@/components/ui/row-button";
@@ -145,6 +146,8 @@ export function SetupScreen({
           </div>
         </div>
       </div>
+
+      <SiteFooter />
 
       <div className="safe-bottom pointer-events-none sticky bottom-0 bg-linear-to-t from-ground from-75% to-transparent pt-6 lg:mx-auto lg:w-full lg:max-w-md">
         {install.available && <InstallBanner onInstall={install.start} />}
