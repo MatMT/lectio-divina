@@ -37,6 +37,22 @@
 
   --animate-flash: flash 1600ms ease-out;
 
+  --animate-pop: pop 450ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-arc: arc 2000ms linear backwards;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+  }
+
+  @keyframes arc {
+    from {
+      stroke-dashoffset: 17;
+    }
+  }
+
   @keyframes flash {
     from {
       opacity: 0.55;

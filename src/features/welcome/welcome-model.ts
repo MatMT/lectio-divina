@@ -1,23 +1,19 @@
 /** Lógica pura de la bienvenida: qué se pregunta y qué se recomienda. */
 
 export const EXPERIENCES = [
-  {
-    id: "first",
-    label: "Es mi primera vez",
-    hint: "Con explicación y guía",
-  },
-  { id: "some", label: "La he hecho algunas veces", hint: "Con una guía breve" },
-  { id: "regular", label: "Ya es parte de mi oración", hint: "Sin explicaciones" },
+  { id: "first", label: "Primera vez" },
+  { id: "some", label: "A veces" },
+  { id: "regular", label: "A menudo" },
 ] as const;
 
 export const GOALS = [
-  { id: "peace", label: "Paz y descanso", reason: "buscas paz y descanso" },
-  { id: "jesus", label: "Conocer a Jesús", reason: "quieres conocer más a Jesús" },
-  { id: "decide", label: "Tomar una decisión", reason: "tienes una decisión por delante" },
-  { id: "strength", label: "Fuerza cada día", reason: "buscas fuerza para cada día" },
-  { id: "forgive", label: "Volver a Dios", reason: "quieres volver a Dios" },
-  { id: "heal", label: "Sanación", reason: "buscas sanación" },
-  { id: "help", label: "Un momento difícil", reason: "pasas por un momento difícil" },
+  { id: "peace", label: "Paz" },
+  { id: "jesus", label: "Jesús" },
+  { id: "decide", label: "Decidir" },
+  { id: "strength", label: "Fuerza" },
+  { id: "forgive", label: "Perdón" },
+  { id: "heal", label: "Sanación" },
+  { id: "help", label: "Ayuda" },
 ] as const;
 
 export type Experience = (typeof EXPERIENCES)[number]["id"];

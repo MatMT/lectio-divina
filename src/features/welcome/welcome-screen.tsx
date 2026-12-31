@@ -1,22 +1,6 @@
 "use client";
 
-import {
-  BookOpen,
-  ChevronLeft,
-  Flame,
-  Footprints,
-  HeartHandshake,
-  LifeBuoy,
-  MessageCircle,
-  Moon,
-  Mountain,
-  Quote,
-  Signpost,
-  Sprout,
-  Sun,
-  Wind,
-  type LucideIcon,
-} from "lucide-react";
+import { BookOpen, ChevronLeft, Flame } from "lucide-react";
 import {
   useEffect,
   useRef,
@@ -27,9 +11,7 @@ import {
 } from "react";
 import { Button } from "@/components/ui/button";
 import { SizeSlider } from "@/features/appearance/appearance-controls";
-import { THEME_LABELS, THEMES, type Theme } from "@/features/appearance/appearance-model";
 import { appearanceStore } from "@/features/appearance/appearance-store";
-import { ProfileFields } from "@/features/profile/profile-fields";
 import { useProfileForm } from "@/features/profile/use-profile-form";
 import {
   activeRoute,
@@ -38,41 +20,20 @@ import {
   routesStore,
   updateProgress,
 } from "@/features/routes/routes-store";
-import { STEPS } from "@/features/session/steps";
 import { distribute } from "@/features/setup/durations";
 import { durationSettings } from "@/features/setup/session-settings";
-import { EXPERIENCES, GOALS, recommend, type Experience, type Goal } from "./welcome-model";
+import { recommend, type Experience, type Goal } from "./welcome-model";
 import { guideStore, welcomeStore } from "./welcome-store";
-
-const EXPERIENCE_ICONS: Record<Experience, LucideIcon> = {
-  first: Sprout,
-  some: BookOpen,
-  regular: Flame,
-};
-
-const GOAL_ICONS: Record<Goal, LucideIcon> = {
-  peace: Moon,
-  jesus: BookOpen,
-  decide: Signpost,
-  strength: Mountain,
-  forgive: HeartHandshake,
-  heal: Sun,
-  help: LifeBuoy,
-};
-
-const STEP_ICONS: Record<(typeof STEPS)[number]["id"], LucideIcon> = {
-  lectio: BookOpen,
-  meditatio: Quote,
-  oratio: MessageCircle,
-  contemplatio: Wind,
-  actio: Footprints,
-};
-
-const CARD =
-  "rounded-2xl border border-line bg-surface transition active:scale-98 aria-pressed:border-accent";
-
-/** Los elementos entran uno tras otro. */
-const delay = (order: number): CSSProperties => ({ animationDelay: `${order * 70}ms` });
+import {
+  delay,
+  ExperienceFlames,
+  Glow,
+  GOAL_ICONS,
+  GoalBubbles,
+  ProfilePortrait,
+  StepsRing,
+  ThemeCards,
+} from "./welcome-visuals";
 
 type Page = "hello" | "profile" | "theme" | "experience" | "method" | "goal" | "route";
 
@@ -132,28 +93,19 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
     <h1
       ref={heading}
       tabIndex={-1}
-      className="animate-slide text-[2rem] leading-[1.15] font-semibold tracking-tight text-balance outline-none"
+      className="animate-slide text-center text-[2rem] leading-[1.15] font-semibold tracking-tight text-balance outline-none"
     >
       {text}
     </h1>
   );
-  const lead = (text: string) => (
-    <p className="reading mt-3 animate-slide text-[1.0625rem] text-ink/80" style={delay(1)}>
-      {text}
-    </p>
-  );
-
   function content(): { body: ReactNode; actions?: ReactNode } {
     switch (page) {
       case "hello":
         return {
           body: (
-            <div className="my-auto text-center">
+            <div className="my-auto">
               <div className="relative mx-auto mb-10 grid size-36 animate-appear place-items-center">
-                <span
-                  aria-hidden
-                  className="absolute -inset-10 animate-breathe rounded-full bg-radial from-accent/40 to-transparent to-70%"
-                />
+                <Glow className="-inset-10" />
                 <Flame
                   size="5.5rem"
                   strokeWidth={1.25}
@@ -162,7 +114,6 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
                 />
               </div>
               {title("Ora con la Palabra, paso a paso")}
-              {lead("No necesitas experiencia.")}
             </div>
           ),
           actions: <Button onClick={next}>Comenzar</Button>,
@@ -170,12 +121,11 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
       case "profile":
         return {
           body: (
-            <form id="welcome-profile" onSubmit={submitProfile} noValidate>
-              {title("¿Quién ora?")}
-              {lead("Es opcional y se queda en tu dispositivo.")}
-              <div className="mt-8 animate-slide space-y-7" style={delay(2)}>
-                <ProfileFields {...profile.fields} />
-              </div>
+            <form id="welcome-profile" onSubmit={submitProfile} noValidate className="my-auto">
+              <h1 ref={heading} tabIndex={-1} className="sr-only">
+                Sobre ti
+              </h1>
+              <ProfilePortrait {...profile.fields} />
               <p role="alert" className="reading pt-4 text-center">
                 {profile.error}
               </p>
@@ -190,105 +140,56 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
       case "theme":
         return {
           body: (
-            <>
+            <div className="my-auto">
               {title("Elige tu ambiente")}
-              <div className="mt-8">
+              <div className="mt-9 mb-8">
                 <ThemeCards theme={appearance.theme} />
               </div>
-              <h2 className="mt-10 text-[1.0625rem] font-medium">Tamaño de letra</h2>
               <SizeSlider size={appearance.size} />
-            </>
+            </div>
           ),
           actions: <Button onClick={next}>Continuar</Button>,
         };
       case "experience":
         return {
           body: (
-            <>
-              {title("¿Has orado así antes?")}
-              <ul className="mt-8 space-y-3">
-                {EXPERIENCES.map(({ id, label, hint }, position) => (
-                  <li key={id} className="animate-rise" style={delay(position + 1)}>
-                    <button
-                      type="button"
-                      aria-pressed={experience === id}
-                      onClick={() => {
-                        setExperience(id);
-                        go(id === "regular" ? "goal" : "method");
-                      }}
-                      className={`flex min-h-22 w-full items-center gap-4 px-4 py-4 text-left ${CARD}`}
-                    >
-                      <IconChip icon={EXPERIENCE_ICONS[id]} />
-                      <span className="flex-1">
-                        <span className="block text-[1.125rem] font-medium">{label}</span>
-                        <span className="mt-0.5 block text-[0.9375rem] text-muted">{hint}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
+            <div className="my-auto space-y-10">
+              {title("¿Ya rezas la lectio divina?")}
+              <ExperienceFlames
+                value={experience}
+                onChoose={(id) => {
+                  setExperience(id);
+                  go(id === "regular" ? "goal" : "method");
+                }}
+              />
+            </div>
           ),
         };
       case "method":
         return {
           body: (
-            <>
-              {title("Cinco pasos, sin prisa")}
-              {lead("Ten tu Biblia a mano.")}
-              <ol className="mt-8">
-                {STEPS.map(({ id, plain, short }, position) => (
-                  <li
-                    key={id}
-                    className="relative flex animate-rise items-center gap-4 pb-6 last:pb-0"
-                    style={delay(position * 2 + 1)}
-                  >
-                    {position < STEPS.length - 1 && (
-                      <span
-                        aria-hidden
-                        className="absolute top-12 bottom-0 left-6 w-px bg-accent/40"
-                      />
-                    )}
-                    <IconChip icon={STEP_ICONS[id]} />
-                    <span>
-                      <span className="block text-[1.1875rem] font-medium">{plain}</span>
-                      <span className="block text-muted">{short}</span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </>
+            <div className="my-auto">
+              <h1 ref={heading} tabIndex={-1} className="sr-only">
+                Los cinco pasos
+              </h1>
+              <StepsRing />
+            </div>
           ),
           actions: <Button onClick={next}>Continuar</Button>,
         };
       case "goal":
         return {
           body: (
-            <>
+            <div className="my-auto space-y-10">
               {title("¿Qué buscas hoy?")}
-              <ul className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(min(8rem,100%),1fr))] gap-3">
-                {GOALS.map(({ id, label }, position) => (
-                  <li
-                    key={id}
-                    className="animate-rise last:col-span-full"
-                    style={delay(position + 1)}
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={goal === id}
-                      onClick={() => {
-                        setGoal(id);
-                        go("route");
-                      }}
-                      className={`flex h-full w-full flex-col items-start gap-3 p-4 text-left text-[1.0625rem] leading-snug font-medium ${CARD}`}
-                    >
-                      <IconChip icon={GOAL_ICONS[id]} />
-                      {label}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
+              <GoalBubbles
+                value={goal}
+                onChoose={(id) => {
+                  setGoal(id);
+                  go("route");
+                }}
+              />
+            </div>
           ),
         };
       case "route":
@@ -304,32 +205,31 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
     const current = activeRoute(routes);
     const same = current?.route.id === route.id;
     const day = route.days[same ? current.progress.day : 0];
-    const { reason } = GOALS.find(({ id }) => id === goal)!;
+    const Icon = GOAL_ICONS[goal];
     return {
       body: (
-        <>
-          {title("Tu ruta para empezar")}
-          {lead(`Porque ${reason}.`)}
+        <div className="my-auto">
+          {title("Tu ruta")}
           <section
-            className="relative mt-8 animate-rise overflow-hidden rounded-3xl border border-accent/60 bg-surface p-6 text-center"
-            style={delay(3)}
+            className="relative mt-6 animate-rise overflow-hidden rounded-3xl border-2 border-accent bg-surface px-5 py-6 text-center"
+            style={delay(2)}
           >
-            <span
-              aria-hidden
-              className="absolute -top-28 left-1/2 size-64 -translate-x-1/2 rounded-full bg-radial from-accent/30 to-transparent to-70%"
-            />
+            <Glow className="-top-20 left-1/2 -ml-36 size-72" />
             <div className="relative">
-              <IconChip icon={GOAL_ICONS[goal]} className="mx-auto" />
-              <h2 className="mt-4 text-[1.5rem] leading-tight font-semibold text-balance">
+              <span className="mx-auto grid size-16 animate-pop place-items-center rounded-full bg-accent text-on-accent">
+                <Icon size="32px" strokeWidth={1.5} aria-hidden />
+              </span>
+              <h2 className="mt-4 text-[1.625rem] leading-tight font-semibold text-balance">
                 {route.name}
               </h2>
-              <p className="mt-2 font-medium text-accent">
-                {route.days.length} días · {minutes} min
+              <div className="mt-5 flex justify-center divide-x divide-line">
+                <Figure value={route.days.length} unit="días" />
+                <Figure value={minutes} unit="min" />
+              </div>
+              <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-ground px-4 py-2 font-medium">
+                <BookOpen size="1.125rem" strokeWidth={1.75} className="text-accent" aria-hidden />
+                {day.passage}
               </p>
-              <p className="mt-6 border-t border-line pt-5 text-[0.9375rem] text-muted">
-                {same && current.progress.day > 0 ? "Próxima lectura" : "Primera lectura"}
-              </p>
-              <p className="mt-1 text-[1.25rem] font-medium">{day.passage}</p>
             </div>
           </section>
           {current && !same && (
@@ -337,7 +237,7 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
               Ahora sigues «{current.route.name}». Su avance se guarda.
             </p>
           )}
-        </>
+        </div>
       ),
       actions: (
         <>
@@ -405,7 +305,7 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
       </header>
       <div
         key={page}
-        className="flex flex-1 flex-col pt-7 pb-6"
+        className="flex flex-1 flex-col py-4"
         style={{ "--from": back ? -1 : 1 } as CSSProperties}
       >
         {body}
@@ -423,44 +323,11 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
   );
 }
 
-type IconChipProps = { icon: LucideIcon; className?: string };
-
-function IconChip({ icon: Icon, className = "" }: IconChipProps) {
+function Figure({ value, unit }: { value: number; unit: string }) {
   return (
-    <span
-      className={`grid size-12 shrink-0 place-items-center rounded-full bg-accent text-on-accent ${className}`}
-    >
-      <Icon size="24px" strokeWidth={1.75} aria-hidden />
-    </span>
-  );
-}
-
-/** Cada tema se muestra con sus propios colores. */
-function ThemeCards({ theme }: { theme: Theme }) {
-  return (
-    <div role="group" aria-label="Tema" className="grid grid-cols-3 gap-3">
-      {THEMES.map((id, position) => (
-        <button
-          key={id}
-          type="button"
-          aria-pressed={theme === id}
-          onClick={() => appearanceStore.set({ ...appearanceStore.get(), theme: id })}
-          className="group animate-rise text-center"
-          style={delay(position + 1)}
-        >
-          <span
-            data-theme={id}
-            className="flex aspect-3/4 flex-col items-center justify-center gap-3 rounded-2xl border-2 border-line bg-ground transition group-active:scale-97 group-aria-pressed:border-accent"
-          >
-            <span className="text-[34px] leading-none font-medium text-ink">Aa</span>
-            <span className="h-1 w-10 rounded-full bg-muted" />
-            <span className="h-3 w-12 rounded-full bg-accent" />
-          </span>
-          <span className="mt-2 block text-muted group-aria-pressed:font-medium group-aria-pressed:text-ink">
-            {THEME_LABELS[id]}
-          </span>
-        </button>
-      ))}
-    </div>
+    <p className="px-6 leading-none">
+      <span className="block text-[2.25rem] font-light tabular-nums">{value}</span>
+      <span className="mt-1.5 block text-[0.9375rem] text-muted">{unit}</span>
+    </p>
   );
 }
