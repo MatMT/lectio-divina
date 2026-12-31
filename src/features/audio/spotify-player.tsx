@@ -63,7 +63,7 @@ export function SpotifyPlayer({ uri, muted, ended }: SpotifyPlayerProps) {
     <>
       <div ref={host} className={failed ? "hidden" : "min-h-38 overflow-hidden rounded-xl"} />
       {failed && (
-        <p role="alert" className="py-4 text-ash">
+        <p role="alert" className="py-4 text-muted">
           No se pudo cargar Spotify. Revisa la conexión o elige un sonido de ambiente.
         </p>
       )}

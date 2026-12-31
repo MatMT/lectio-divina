@@ -1,6 +1,5 @@
 export type EmbedLink =
-  | { service: "spotify"; uri: string }
-  | { service: "apple"; url: string; height: number };
+  { service: "spotify"; uri: string } | { service: "apple"; url: string; height: number };
 
 const SPOTIFY_KINDS = "track|playlist|album|artist|episode|show";
 const SPOTIFY_URI = new RegExp(`^spotify:(${SPOTIFY_KINDS}):([A-Za-z0-9]+)$`);

@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
 import { Sheet } from "@/components/ui/sheet";
 import { audioEngine } from "@/features/audio/audio-engine";
+import { AppearanceButton } from "@/features/appearance/appearance-provider";
 import { useAudio } from "@/features/audio/audio-provider";
+import type { Prayer } from "@/features/setup/prayer";
 import { useWakeLock } from "@/lib/use-wake-lock";
 import { SessionControls } from "./session-controls";
 import { LAST_STEP, STEPS } from "./steps";
@@ -19,8 +21,7 @@ const DIM_AFTER = 8_000;
 const REST_AFTER = 2 * 60_000;
 
 type SessionScreenProps = {
-  durations: number[];
-  passage: string;
+  prayer: Prayer;
   commitment: string;
   onCommitmentChange: (value: string) => void;
   onRest: (resting: boolean) => void;
@@ -29,8 +30,7 @@ type SessionScreenProps = {
 };
 
 export function SessionScreen({
-  durations,
-  passage,
+  prayer,
   commitment,
   onCommitmentChange,
   onRest,
@@ -38,7 +38,7 @@ export function SessionScreen({
   onExit,
 }: SessionScreenProps) {
   const { settings } = useAudio();
-  const session = useSession(durations, settings.bell);
+  const session = useSession(prayer.durations, settings.bell);
   const [confirmingExit, setConfirmingExit] = useState(false);
   const closeConfirm = useCallback(() => setConfirmingExit(false), []);
   const idle = useIdle(DIM_AFTER);
@@ -46,6 +46,9 @@ export function SessionScreen({
   const { step, running, timeUp } = session;
   const current = STEPS[step];
   const isLast = step === LAST_STEP;
+  const morning = prayer.rhythm === "day";
+  const question = prayer.stepQuestions[step];
+  const commitmentHint = `Un compromiso breve para ${morning ? "hoy" : "mañana"}`;
   const dim = idle && running && !isLast;
 
   // En pausa o al terminar se permite que la pantalla se apague sola.
@@ -69,7 +72,7 @@ export function SessionScreen({
   const fade = `transition-opacity duration-1000 ${dim ? "opacity-35" : ""}`;
 
   return (
-    <main className="safe-x safe-top safe-bottom fixed inset-0 flex animate-appear flex-col overflow-y-auto">
+    <main className="safe-x safe-top safe-bottom fixed inset-0 flex animate-appear flex-col">
       <header className={`flex items-center justify-between ${fade}`}>
         <IconButton
           icon={X}
@@ -85,42 +88,50 @@ export function SessionScreen({
           {STEPS.map(({ id }, index) => (
             <span
               key={id}
-              className={`h-0.5 w-6 rounded-full transition-colors duration-1000 ${index <= step ? "bg-amber" : "bg-line"}`}
+              className={`h-0.5 w-6 rounded-full transition-colors duration-1000 ${index <= step ? "bg-accent" : "bg-line"}`}
             />
           ))}
         </div>
-        <span className="-mr-3 size-12" aria-hidden />
+        <AppearanceButton className="-mr-3" />
       </header>
 
-      <div
-        key={current.id}
-        className="mx-auto flex w-full max-w-md flex-1 animate-appear flex-col items-center justify-center gap-8 py-6 text-center"
-      >
-        <div aria-live="polite">
-          <h1 className="text-[2.5rem] leading-tight font-light tracking-tight">{current.name}</h1>
-          <p className="mt-2 text-xl text-balance text-smoke/85">{current.question}</p>
-          {passage && <p className="mt-4 text-[1.0625rem] text-ash">{passage}</p>}
+      <div key={current.id} className="-mx-2 min-h-0 flex-1 animate-appear overflow-y-auto px-2">
+        <div className="mx-auto flex min-h-full w-full max-w-md flex-col items-center justify-center gap-8 py-6 text-center">
+          <div aria-live="polite">
+            <h1 className="text-[2.5rem] leading-tight font-light tracking-tight">
+              {current.name}
+            </h1>
+            <p className="reading mt-2 text-xl text-balance">{question}</p>
+            {prayer.passage && (
+              <p className="mt-4 text-[1.0625rem] text-muted wrap-anywhere">{prayer.passage}</p>
+            )}
+            {current.id === "meditatio" && prayer.question && (
+              <p className="reading mt-4 text-[1.0625rem] text-balance text-muted wrap-anywhere">
+                {prayer.question}
+              </p>
+            )}
+          </div>
+
+          {isLast && (
+            <textarea
+              value={commitment}
+              rows={2}
+              maxLength={160}
+              enterKeyHint="done"
+              aria-label={commitmentHint}
+              placeholder={commitmentHint}
+              onChange={(event) => onCommitmentChange(event.target.value.replace(/\n/g, " "))}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter") return;
+                event.preventDefault();
+                event.currentTarget.blur();
+              }}
+              className="field resize-none text-center"
+            />
+          )}
+
+          <TimerRing remaining={session.remaining} total={session.total} compact={isLast} />
         </div>
-
-        {isLast && (
-          <textarea
-            value={commitment}
-            rows={2}
-            maxLength={160}
-            enterKeyHint="done"
-            aria-label="Un compromiso breve para mañana"
-            placeholder="Un compromiso breve para mañana"
-            onChange={(event) => onCommitmentChange(event.target.value.replace(/\n/g, " "))}
-            onKeyDown={(event) => {
-              if (event.key !== "Enter") return;
-              event.preventDefault();
-              event.currentTarget.blur();
-            }}
-            className="field resize-none text-center"
-          />
-        )}
-
-        <TimerRing remaining={session.remaining} total={session.total} compact={isLast} />
       </div>
 
       <footer className={fade}>
@@ -139,7 +150,9 @@ export function SessionScreen({
       </footer>
 
       <Sheet open={confirmingExit} onClose={closeConfirm} title="¿Salir de la oración?">
-        <p className="pb-5 text-ash">La sesión se cerrará sin guardarse en el cuaderno.</p>
+        <p className="reading pb-5 text-muted">
+          La sesión se cerrará sin guardarse en el cuaderno.
+        </p>
         <Button onClick={closeConfirm}>Seguir orando</Button>
         <Button variant="quiet" onClick={onExit}>
           Salir

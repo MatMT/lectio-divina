@@ -49,7 +49,7 @@ export function Sheet({ open, onClose, title, children }: SheetProps) {
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`safe-bottom relative max-h-[88dvh] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-3xl border border-line bg-night px-6 pt-3 outline-none transition duration-300 ease-out sm:rounded-3xl ${open ? "" : "translate-y-8 opacity-0"}`}
+        className={`safe-bottom relative max-h-[88dvh] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-t-3xl border border-line bg-ground px-6 pt-3 outline-none transition duration-300 ease-out sm:rounded-3xl ${open ? "" : "translate-y-8 opacity-0"}`}
       >
         <div className="mb-2 flex items-center justify-between">
           <h2 id={titleId} className="text-lg font-medium">

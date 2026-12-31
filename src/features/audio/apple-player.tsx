@@ -7,7 +7,9 @@ type ApplePlayerProps = { url: string; height: number; muted: boolean; ended: bo
 export function ApplePlayer({ url, height, muted, ended }: ApplePlayerProps) {
   if (muted || ended) {
     return (
-      <p className="py-6 text-center text-ash">Silenciado. Al activar el sonido, toca reproducir.</p>
+      <p className="py-6 text-center text-muted">
+        Silenciado. Al activar el sonido, toca reproducir.
+      </p>
     );
   }
   return (

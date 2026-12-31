@@ -17,7 +17,9 @@ const brownNoise: Fill = (output) => {
 
 /** Ruido rosa (filtro de Paul Kellet). */
 const pinkNoise: Fill = (output) => {
-  let b0 = 0, b1 = 0, b2 = 0;
+  let b0 = 0,
+    b1 = 0,
+    b2 = 0;
   for (let i = 0; i < output.length; i++) {
     const white = Math.random() * 2 - 1;
     b0 = 0.99765 * b0 + white * 0.099046;
@@ -38,8 +40,7 @@ const droplets: Fill = (output, sampleRate) => {
     for (let i = 0; i < length && start + i < output.length; i++) {
       const t = i / length;
       const envelope = Math.min(1, t * 12) * (1 - t) ** 3;
-      output[start + i] +=
-        Math.sin((2 * Math.PI * frequency * i) / sampleRate) * envelope * level;
+      output[start + i] += Math.sin((2 * Math.PI * frequency * i) / sampleRate) * envelope * level;
     }
   }
 };

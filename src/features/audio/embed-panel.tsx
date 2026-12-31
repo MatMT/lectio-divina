@@ -31,7 +31,7 @@ export function EmbedPanel({ link, onLinkChange, muted, ended }: EmbedPanelProps
   return (
     <>
       <form onSubmit={submit} noValidate>
-        <label htmlFor="embed-link" className="mb-2 block text-[0.9375rem] text-ash">
+        <label htmlFor="embed-link" className="mb-2 block text-[0.9375rem] text-muted">
           Enlace de Spotify o Apple Music
         </label>
         <div className="flex gap-2">
@@ -52,12 +52,12 @@ export function EmbedPanel({ link, onLinkChange, muted, ended }: EmbedPanelProps
             }}
             className="field min-w-0"
           />
-          <button type="submit" className="min-h-13 shrink-0 px-2 text-amber active:opacity-70">
+          <button type="submit" className="min-h-13 shrink-0 px-2 text-accent active:opacity-70">
             {draft.trim() || !link ? "Cargar" : "Quitar"}
           </button>
         </div>
         {invalid && (
-          <p id="embed-error" role="alert" className="mt-2 text-[0.9375rem] text-ash">
+          <p id="embed-error" role="alert" className="mt-2 text-[0.9375rem] text-muted">
             No reconozco ese enlace. Copia el de una playlist, un álbum o una canción desde
             «Compartir». Los enlaces cortos (spotify.link) no funcionan.
           </p>
@@ -71,7 +71,7 @@ export function EmbedPanel({ link, onLinkChange, muted, ended }: EmbedPanelProps
           ) : (
             <ApplePlayer url={embed.url} height={embed.height} muted={muted} ended={ended} />
           )}
-          <p className="mt-3 text-sm text-ash">
+          <p className="mt-3 text-sm text-muted">
             Toca reproducir y cierra este panel: seguirá sonando. Sin sesión iniciada en el
             reproductor, solo se oyen fragmentos. El volumen se ajusta con los botones del equipo.
           </p>

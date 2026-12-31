@@ -32,9 +32,7 @@ function parse(raw: unknown): AudioSettings {
   const data = (raw ?? {}) as Partial<AudioSettings>;
   const volume = (key: Ambient) => {
     const value = data.volumes?.[key];
-    return typeof value === "number" && value >= 0 && value <= 1
-      ? value
-      : DEFAULTS.volumes[key];
+    return typeof value === "number" && value >= 0 && value <= 1 ? value : DEFAULTS.volumes[key];
   };
   return {
     mode: AUDIO_MODES.find((mode) => mode === data.mode) ?? DEFAULTS.mode,

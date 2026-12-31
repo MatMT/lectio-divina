@@ -1,0 +1,367 @@
+[
+  {
+    "id": "discernimiento",
+    "name": "Discernimiento y decisiones",
+    "description": "Para escuchar antes de elegir. Oración profunda.",
+    "moment": "night",
+    "days": [
+      {
+        "title": "Dios llama por el nombre",
+        "passage": "1 Samuel 3, 1-10",
+        "question": "¿Qué me cuesta poner en silencio para poder escuchar?"
+      },
+      {
+        "title": "Un corazón que escucha",
+        "passage": "1 Reyes 3, 5-14",
+        "question": "Si hoy pudiera pedir una sola cosa, ¿cuál sería?"
+      },
+      {
+        "title": "La voz en la brisa",
+        "passage": "1 Reyes 19, 9-16",
+        "question": "¿Dónde busco a Dios con ruido, cuando Él habla bajo?"
+      },
+      {
+        "title": "Muéstrame tus caminos",
+        "passage": "Salmo 25",
+        "question": "¿Qué camino le pido hoy que me enseñe?"
+      },
+      {
+        "title": "Una mente renovada",
+        "passage": "Romanos 12, 1-8",
+        "question": "¿Qué parte de mi decisión nace de la costumbre o de la presión?"
+      },
+      {
+        "title": "Calcular antes de construir",
+        "passage": "Lucas 14, 25-33",
+        "question": "¿Qué tendría que soltar para seguirlo con libertad?"
+      },
+      {
+        "title": "Hágase en mí",
+        "passage": "Lucas 1, 26-38",
+        "question": "¿A qué paso concreto puedo decirle que sí?"
+      }
+    ]
+  },
+  {
+    "id": "paz-interior",
+    "name": "Paz interior y descanso",
+    "description": "Para soltar el día y dormir en calma.",
+    "moment": "night",
+    "days": [
+      {
+        "title": "Descansar en Él",
+        "passage": "Mateo 11, 25-30",
+        "question": "¿Qué carga del día puedo dejarle esta noche?"
+      },
+      {
+        "title": "Como un niño en brazos",
+        "passage": "Salmo 131",
+        "question": "¿Qué cosas demasiado grandes sigo queriendo controlar?"
+      },
+      {
+        "title": "Calma en la tormenta",
+        "passage": "Marcos 4, 35-41",
+        "question": "¿Qué tormenta le muestro hoy a Jesús?"
+      },
+      {
+        "title": "Cada día su afán",
+        "passage": "Mateo 6, 25-34",
+        "question": "¿Qué preocupación de mañana puede esperar a mañana?"
+      },
+      {
+        "title": "El Señor es mi pastor",
+        "passage": "Salmo 23",
+        "question": "¿En qué momento de hoy sentí el cuidado de Dios?"
+      },
+      {
+        "title": "Una paz distinta",
+        "passage": "Juan 14, 23-29",
+        "question": "¿Qué paz me ofrece Jesús que no encuentro en otra parte?"
+      },
+      {
+        "title": "Dormir en paz",
+        "passage": "Salmo 4",
+        "question": "¿Por qué puedo dar gracias antes de cerrar los ojos?"
+      }
+    ]
+  },
+  {
+    "id": "fortaleza",
+    "name": "Fortaleza y propósito",
+    "description": "Para el estudio y el trabajo de cada día.",
+    "moment": "morning",
+    "days": [
+      {
+        "title": "Sé fuerte y valiente",
+        "passage": "Josué 1, 1-9",
+        "question": "¿Qué tarea me da miedo y puedo enfrentar con Él?"
+      },
+      {
+        "title": "Fuerzas nuevas",
+        "passage": "Isaías 40, 27-31",
+        "question": "¿De dónde saco fuerzas cuando me canso?"
+      },
+      {
+        "title": "Los talentos",
+        "passage": "Mateo 25, 14-30",
+        "question": "¿Qué don tengo guardado por temor?"
+      },
+      {
+        "title": "Todo en su nombre",
+        "passage": "Colosenses 3, 12-17",
+        "question": "¿Cómo cambiaría mi trabajo de hoy si lo hiciera en su nombre?"
+      },
+      {
+        "title": "Fuerza en la debilidad",
+        "passage": "2 Corintios 12, 7-10",
+        "question": "¿Qué debilidad puedo dejar que Dios habite?"
+      },
+      {
+        "title": "Correr hacia la meta",
+        "passage": "Filipenses 3, 12-16",
+        "question": "¿Qué debo dejar atrás para seguir avanzando?"
+      },
+      {
+        "title": "La armadura de Dios",
+        "passage": "Efesios 6, 10-18",
+        "question": "¿Con qué me visto cada mañana para la jornada?"
+      }
+    ]
+  },
+  {
+    "id": "evangelio-de-juan",
+    "name": "Encuentros en el Evangelio de Juan",
+    "description": "Catorce encuentros con Jesús, uno cada día.",
+    "moment": "any",
+    "days": [
+      {
+        "title": "La Palabra se hizo carne",
+        "passage": "Juan 1, 1-18",
+        "question": "¿Dónde necesito hoy su luz?"
+      },
+      {
+        "title": "¿Qué buscan?",
+        "passage": "Juan 1, 35-42",
+        "question": "Si Jesús me preguntara qué busco, ¿qué le diría?"
+      },
+      {
+        "title": "Las bodas de Caná",
+        "passage": "Juan 2, 1-11",
+        "question": "¿Qué se ha quedado sin vino en mi vida?"
+      },
+      {
+        "title": "Nicodemo, de noche",
+        "passage": "Juan 3, 1-17",
+        "question": "¿Qué pregunta le llevo a Jesús?"
+      },
+      {
+        "title": "La samaritana",
+        "passage": "Juan 4, 5-26",
+        "question": "¿De qué tengo sed en realidad?"
+      },
+      {
+        "title": "El enfermo de la piscina",
+        "passage": "Juan 5, 1-9",
+        "question": "¿Quiero de verdad la sanación que me ofrece?"
+      },
+      {
+        "title": "El pan de vida",
+        "passage": "Juan 6, 30-40",
+        "question": "¿Con qué intento llenar un hambre que es de Dios?"
+      },
+      {
+        "title": "La mujer perdonada",
+        "passage": "Juan 8, 1-11",
+        "question": "¿Qué piedra puedo soltar hoy?"
+      },
+      {
+        "title": "El ciego de nacimiento",
+        "passage": "Juan 9, 1-12",
+        "question": "¿Qué me ha ayudado Jesús a ver?"
+      },
+      {
+        "title": "El buen pastor",
+        "passage": "Juan 10, 11-18",
+        "question": "¿Cómo reconozco su voz entre las demás?"
+      },
+      {
+        "title": "Marta, ante la muerte de Lázaro",
+        "passage": "Juan 11, 17-27",
+        "question": "¿Qué doy por perdido sin habérselo dicho?"
+      },
+      {
+        "title": "El lavatorio de los pies",
+        "passage": "Juan 13, 1-15",
+        "question": "¿Me dejo servir por Él? ¿A quién puedo servir yo?"
+      },
+      {
+        "title": "La vid y los sarmientos",
+        "passage": "Juan 15, 1-11",
+        "question": "¿Qué me ayuda a permanecer en Él?"
+      },
+      {
+        "title": "María Magdalena",
+        "passage": "Juan 20, 11-18",
+        "question": "¿Cuándo he oído que pronuncia mi nombre?"
+      }
+    ]
+  },
+  {
+    "id": "sabiduria-y-evangelio",
+    "name": "Mes de Sabiduría y Evangelio",
+    "description": "Proverbios, Salmos y Lucas durante un mes.",
+    "moment": "any",
+    "days": [
+      {
+        "title": "Buscar la sabiduría",
+        "passage": "Proverbios 2, 1-9",
+        "question": "¿Qué busco con más empeño que la sabiduría?"
+      },
+      {
+        "title": "Árbol junto al agua",
+        "passage": "Salmo 1",
+        "question": "¿Qué alimenta mis raíces?"
+      },
+      {
+        "title": "Los pastores",
+        "passage": "Lucas 2, 8-20",
+        "question": "¿Qué buena noticia recibo hoy con sencillez?"
+      },
+      {
+        "title": "Confiar de corazón",
+        "passage": "Proverbios 3, 1-8",
+        "question": "¿En qué me apoyo solo en mi propia inteligencia?"
+      },
+      {
+        "title": "¿Qué es el ser humano?",
+        "passage": "Salmo 8",
+        "question": "¿Qué obra de Dios me asombró hoy?"
+      },
+      {
+        "title": "Jesús en el templo",
+        "passage": "Lucas 2, 41-52",
+        "question": "¿Dónde busco a Jesús cuando creo que lo perdí?"
+      },
+      {
+        "title": "Cuidar el corazón",
+        "passage": "Proverbios 4, 20-27",
+        "question": "¿Qué dejo entrar en mi corazón cada día?"
+      },
+      {
+        "title": "El Señor es mi herencia",
+        "passage": "Salmo 16",
+        "question": "¿Qué significa que Dios sea mi bien?"
+      },
+      {
+        "title": "En la sinagoga de Nazaret",
+        "passage": "Lucas 4, 16-22",
+        "question": "¿Qué quiere liberar el Señor en mí?"
+      },
+      {
+        "title": "La sabiduría junto a Dios",
+        "passage": "Proverbios 8, 22-31",
+        "question": "¿Cómo puedo alegrarme con lo que Dios ha creado?"
+      },
+      {
+        "title": "Los cielos lo cuentan",
+        "passage": "Salmo 19",
+        "question": "¿Qué palabra suya me da luz?"
+      },
+      {
+        "title": "Rema mar adentro",
+        "passage": "Lucas 5, 1-11",
+        "question": "¿Dónde me pide echar las redes otra vez?"
+      },
+      {
+        "title": "Quien da, recibe",
+        "passage": "Proverbios 11, 24-28",
+        "question": "¿Qué puedo compartir esta semana?"
+      },
+      {
+        "title": "El Señor es mi luz",
+        "passage": "Salmo 27",
+        "question": "¿A qué le tengo miedo?"
+      },
+      {
+        "title": "Amar a los enemigos",
+        "passage": "Lucas 6, 27-38",
+        "question": "¿Por quién me cuesta rezar?"
+      },
+      {
+        "title": "La respuesta suave",
+        "passage": "Proverbios 15, 1-4",
+        "question": "¿Qué palabra mía pudo ser más amable?"
+      },
+      {
+        "title": "Gusten y vean",
+        "passage": "Salmo 34",
+        "question": "¿Cuándo he probado la bondad de Dios?"
+      },
+      {
+        "title": "Mucho amor",
+        "passage": "Lucas 7, 36-50",
+        "question": "¿Qué perdón recibido me mueve a amar?"
+      },
+      {
+        "title": "Mis planes y los suyos",
+        "passage": "Proverbios 16, 1-9",
+        "question": "¿Qué plan necesito poner en sus manos?"
+      },
+      {
+        "title": "Un corazón nuevo",
+        "passage": "Salmo 51",
+        "question": "¿Qué le pido que renueve en mí?"
+      },
+      {
+        "title": "El buen samaritano",
+        "passage": "Lucas 10, 25-37",
+        "question": "¿Ante quién pasé de largo?"
+      },
+      {
+        "title": "Aceptar consejo",
+        "passage": "Proverbios 19, 20-23",
+        "question": "¿A quién debo escuchar mejor?"
+      },
+      {
+        "title": "Sed de Dios",
+        "passage": "Salmo 63",
+        "question": "¿Cuándo siento más sed de Dios?"
+      },
+      {
+        "title": "Marta y María",
+        "passage": "Lucas 10, 38-42",
+        "question": "¿Qué cosas me inquietan y me alejan de lo necesario?"
+      },
+      {
+        "title": "Amigos que afinan",
+        "passage": "Proverbios 27, 17-19",
+        "question": "¿Quién me ayuda a ser mejor?"
+      },
+      {
+        "title": "Bendice, alma mía",
+        "passage": "Salmo 103",
+        "question": "¿Qué beneficio suyo no quiero olvidar?"
+      },
+      {
+        "title": "El padre misericordioso",
+        "passage": "Lucas 15, 11-32",
+        "question": "¿En cuál de los dos hijos me reconozco hoy?"
+      },
+      {
+        "title": "Ni pobreza ni riqueza",
+        "passage": "Proverbios 30, 7-9",
+        "question": "¿Qué me basta de verdad?"
+      },
+      {
+        "title": "Tú me conoces",
+        "passage": "Salmo 139",
+        "question": "¿Qué parte de mí dejo que Dios mire?"
+      },
+      {
+        "title": "Camino de Emaús",
+        "passage": "Lucas 24, 13-35",
+        "question": "¿Cuándo ardió mi corazón este mes?"
+      }
+    ]
+  }
+]

@@ -9,8 +9,8 @@ type IconButtonProps = Omit<ComponentProps<"button">, "children"> & {
 };
 
 const SIZES = {
-  md: { button: "size-12", icon: 22 },
-  lg: { button: "size-[4.5rem] border border-line", icon: 28 },
+  md: { button: "size-12", icon: "1.5rem" },
+  lg: { button: "size-18 border border-line", icon: "1.875rem" },
 };
 
 export function IconButton({
@@ -24,10 +24,10 @@ export function IconButton({
     <button
       type="button"
       aria-label={label}
-      className={`grid shrink-0 place-items-center rounded-full text-ash transition active:bg-raised active:text-smoke disabled:opacity-30 aria-pressed:text-amber ${SIZES[size].button} ${className}`}
+      className={`grid shrink-0 place-items-center rounded-full text-ink transition active:bg-surface disabled:opacity-30 aria-pressed:text-accent ${SIZES[size].button} ${className}`}
       {...props}
     >
-      <Icon size={SIZES[size].icon} strokeWidth={1.5} aria-hidden />
+      <Icon size={SIZES[size].icon} strokeWidth={1.75} aria-hidden />
     </button>
   );
 }

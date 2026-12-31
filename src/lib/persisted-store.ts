@@ -4,11 +4,7 @@ import { useSyncExternalStore } from "react";
  * Estado pequeño guardado en localStorage. Si el navegador lo bloquea
  * (navegación privada, almacenamiento lleno), sigue funcionando en memoria.
  */
-export function createPersistedStore<T>(
-  key: string,
-  fallback: T,
-  parse: (raw: unknown) => T,
-) {
+export function createPersistedStore<T>(key: string, fallback: T, parse: (raw: unknown) => T) {
   let cache: T | undefined;
   const listeners = new Set<() => void>();
   const notify = () => listeners.forEach((listener) => listener());

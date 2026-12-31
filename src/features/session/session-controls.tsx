@@ -45,7 +45,7 @@ export function SessionControls(props: SessionControlsProps) {
         icon={isLast ? Check : ChevronRight}
         label={isLast ? "Terminar oración" : "Paso siguiente"}
         onClick={onNext}
-        className={isLast ? "text-amber!" : ""}
+        className={isLast ? "text-accent!" : ""}
       />
       <IconButton icon={Music2} label="Opciones de sonido" onClick={openSheet} />
     </div>

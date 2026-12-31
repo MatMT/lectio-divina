@@ -3,6 +3,7 @@
 import { AudioWaveform, Check, CloudRain, Volume2, VolumeX, Wind } from "lucide-react";
 import type { CSSProperties } from "react";
 import { IconButton } from "@/components/ui/icon-button";
+import { Segmented } from "@/components/ui/segmented";
 import { Sheet } from "@/components/ui/sheet";
 import { audioEngine } from "./audio-engine";
 import {
@@ -32,7 +33,14 @@ type AudioSheetProps = {
   ended: boolean;
 };
 
-export function AudioSheet({ open, onClose, settings, muted, onToggleMute, ended }: AudioSheetProps) {
+export function AudioSheet({
+  open,
+  onClose,
+  settings,
+  muted,
+  onToggleMute,
+  ended,
+}: AudioSheetProps) {
   const { mode, ambient, volumes, link, bell } = settings;
   const volume = volumes[ambient];
 
@@ -43,19 +51,12 @@ export function AudioSheet({ open, onClose, settings, muted, onToggleMute, ended
 
   return (
     <Sheet open={open} onClose={onClose} title="Sonido">
-      <div role="group" aria-label="Tipo de sonido" className="flex rounded-2xl bg-raised p-1">
-        {AUDIO_MODES.map((id) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={mode === id}
-            onClick={() => change({ mode: id })}
-            className="min-h-11 flex-1 rounded-xl text-[0.9375rem] text-ash transition aria-pressed:bg-line aria-pressed:text-smoke"
-          >
-            {MODE_LABELS[id]}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        label="Tipo de sonido"
+        value={mode}
+        options={AUDIO_MODES.map((id) => ({ value: id, label: MODE_LABELS[id] }))}
+        onChange={(next) => change({ mode: next })}
+      />
 
       <div className="min-h-72 py-4">
         {mode === "ambient" && (
@@ -69,12 +70,12 @@ export function AudioSheet({ open, onClose, settings, muted, onToggleMute, ended
                   type="button"
                   aria-pressed={selected}
                   onClick={() => change({ ambient: id })}
-                  className="flex min-h-14 w-full items-center gap-4 border-b border-line text-left text-ash transition aria-pressed:text-smoke"
+                  className="flex min-h-14 w-full items-center gap-4 border-b border-line text-left text-muted transition aria-pressed:text-ink"
                 >
-                  <Icon size={20} strokeWidth={1.5} aria-hidden />
+                  <Icon size="1.375rem" strokeWidth={1.75} aria-hidden />
                   <span className="flex-1">{AMBIENT_LABELS[id]}</span>
                   {selected && (
-                    <Check size={18} strokeWidth={1.5} className="text-amber" aria-hidden />
+                    <Check size="1.25rem" strokeWidth={1.75} className="text-accent" aria-hidden />
                   )}
                 </button>
               );
@@ -111,7 +112,7 @@ export function AudioSheet({ open, onClose, settings, muted, onToggleMute, ended
             ended={ended}
           />
         )}
-        {mode === "silence" && <p className="py-3 text-ash">Sin música ni ambiente.</p>}
+        {mode === "silence" && <p className="py-3 text-muted">Sin música ni ambiente.</p>}
       </div>
 
       <label className="flex min-h-14 cursor-pointer items-center justify-between border-t border-line">
@@ -129,7 +130,7 @@ export function AudioSheet({ open, onClose, settings, muted, onToggleMute, ended
         />
         <span
           aria-hidden
-          className="relative h-8 w-13 rounded-full bg-line transition peer-checked:bg-amber peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-amber after:absolute after:top-1 after:left-1 after:size-6 after:rounded-full after:bg-smoke after:transition peer-checked:after:translate-x-5 peer-checked:after:bg-night"
+          className="relative h-8 w-13 rounded-full bg-line transition peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent after:absolute after:top-1 after:left-1 after:size-6 after:rounded-full after:bg-ink after:transition peer-checked:after:translate-x-5 peer-checked:after:bg-on-accent"
         />
       </label>
     </Sheet>
