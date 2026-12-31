@@ -9,6 +9,7 @@ import { audioEngine } from "@/features/audio/audio-engine";
 import { AppearanceButton } from "@/features/appearance/appearance-provider";
 import { useAudio } from "@/features/audio/audio-provider";
 import type { Prayer } from "@/features/setup/prayer";
+import { guideStore } from "@/features/welcome/welcome-store";
 import { useWakeLock } from "@/lib/use-wake-lock";
 import { SessionControls } from "./session-controls";
 import { LAST_STEP, STEPS } from "./steps";
@@ -41,6 +42,7 @@ export function SessionScreen({
   const session = useSession(prayer.durations, settings.bell);
   const [confirmingExit, setConfirmingExit] = useState(false);
   const closeConfirm = useCallback(() => setConfirmingExit(false), []);
+  const guided = guideStore.useStore();
   const idle = useIdle(DIM_AFTER);
 
   const { step, running, timeUp } = session;
@@ -101,6 +103,11 @@ export function SessionScreen({
             <h1 className="text-[2.5rem] leading-tight font-light tracking-tight">
               {current.name}
             </h1>
+            {guided && (
+              <p className="mt-2 mb-5 text-[1.0625rem] text-balance text-accent">
+                {current.plain}: {current.short.toLowerCase()}
+              </p>
+            )}
             <p className="reading mt-2 text-xl text-balance">{question}</p>
             {prayer.passage && (
               <p className="mt-4 text-[1.0625rem] text-muted wrap-anywhere">{prayer.passage}</p>

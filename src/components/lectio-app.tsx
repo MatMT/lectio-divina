@@ -28,6 +28,8 @@ import { SessionScreen } from "@/features/session/session-screen";
 import { EMPTY_DRAFT, planPrayer, type Prayer } from "@/features/setup/prayer";
 import { durationSettings } from "@/features/setup/session-settings";
 import { SetupScreen } from "@/features/setup/setup-screen";
+import { WelcomeScreen } from "@/features/welcome/welcome-screen";
+import { welcomeStore } from "@/features/welcome/welcome-store";
 
 type View =
   | { name: "setup" }
@@ -35,6 +37,7 @@ type View =
   | { name: "closing"; prayer: Prayer }
   | { name: "journal" }
   | { name: "profile" }
+  | { name: "welcome" }
   | { name: "received"; route: ReadingRoute | null; token: string }
   | { name: "routes" }
   | { name: "route"; id: string }
@@ -65,11 +68,17 @@ export function LectioApp() {
   /** El último paso terminó hace rato: se apaga el sonido por si la persona ya duerme. */
   const [resting, setResting] = useState(false);
   const routes = routesStore.useStore();
+  const welcome = welcomeStore.useStore();
   const goSetup = useCallback(() => setView(SETUP), []);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [view]);
+
+  useEffect(() => {
+    // Al hidratar, el valor aún es el de fábrica; se muestra con el guardado ya pintado.
+    if (welcome === welcomeStore.get()) delete document.documentElement.dataset.welcome;
+  }, [welcome]);
 
   const openToken = useCallback(async (token: string) => {
     const next = await viewForToken(token);
@@ -109,6 +118,19 @@ export function LectioApp() {
   }
 
   function screen() {
+    // Un link compartido se abre primero; la bienvenida espera al inicio.
+    const name = view.name === "setup" && welcome === "pending" ? "welcome" : view.name;
+    if (name === "welcome") {
+      return (
+        <WelcomeScreen
+          onDone={() => {
+            setDraft((value) => ({ ...value, free: false }));
+            goSetup();
+          }}
+          onOpenRoutes={() => setView(ROUTES)}
+        />
+      );
+    }
     switch (view.name) {
       case "setup":
         return (
@@ -149,7 +171,9 @@ export function LectioApp() {
       case "journal":
         return <JournalScreen onBack={goSetup} />;
       case "profile":
-        return <ProfileScreen onBack={goSetup} />;
+        return (
+          <ProfileScreen onBack={goSetup} onOpenWelcome={() => setView({ name: "welcome" })} />
+        );
       case "received":
         return (
           <ReceivedRouteScreen

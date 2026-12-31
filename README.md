@@ -30,6 +30,7 @@ src/
     appearance/        Panel Aa: tamaño, interlineado y temas
     profile/           Nombre y edad, opcionales
     install/           Aviso y pasos para instalar la app
+    welcome/           Bienvenida, ruta recomendada y fuentes del método
     backup/            Exportar e importar en JSON
   lib/                 localStorage, Wake Lock y formatos
 scripts/               Service worker e íconos
@@ -49,6 +50,10 @@ El avance se marca al terminar Actio y no depende de la fecha. Las rutas propias
 ### Compartir
 
 Una ruta propia viaja comprimida dentro del link, después de `#ruta=`; esa parte no llega a ningún servidor. Las de la biblioteca viajan solo con su `id`. El QR aparece hasta los 1200 caracteres de link; con más, se comparte solo el link. No incluye el avance, el cuaderno ni el perfil.
+
+## Bienvenida
+
+Sale una sola vez, al abrir la app en un dispositivo sin datos, y se puede omitir. Se vuelve a ver desde Tu perfil. Las respuestas, la ruta y los minutos que recomienda cada una están en `src/features/welcome/welcome-model.ts`; las fuentes, en `sources.tsx`. La guía breve de cada paso (`plain` y `short`) está en `src/features/session/steps.ts`.
 
 ## Preguntas de cada paso
 

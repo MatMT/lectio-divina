@@ -4,6 +4,8 @@ import { createPersistedStore } from "@/lib/persisted-store";
 export type Profile = { name: string; age: number | null };
 
 export const MAX_NAME = 30;
+/** Desde esta edad la letra empieza en «Grande». */
+export const LARGE_TEXT_AGE = 60;
 
 export function parseAge(value: unknown): number | null {
   const age = typeof value === "string" && value.trim() ? Number(value) : value;

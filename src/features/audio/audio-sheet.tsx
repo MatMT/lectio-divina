@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Segmented } from "@/components/ui/segmented";
 import { Sheet } from "@/components/ui/sheet";
+import { SwitchRow } from "@/components/ui/switch-row";
 import { audioEngine } from "./audio-engine";
 import {
   AMBIENT_LABELS,
@@ -98,24 +99,14 @@ export function AudioSheet({ open, onClose, settings, muted, onToggleMute }: Aud
         {mode === "silence" && <p className="py-3 text-muted">Sin música ni ambiente.</p>}
       </div>
 
-      <label className="flex min-h-14 cursor-pointer items-center justify-between border-t border-line">
-        Campana entre pasos
-        <input
-          type="checkbox"
-          role="switch"
-          checked={bell}
-          onChange={(event) => {
-            const on = event.target.checked;
-            change({ bell: on });
-            if (on) audioEngine.bell();
-          }}
-          className="peer sr-only"
-        />
-        <span
-          aria-hidden
-          className="relative h-8 w-13 rounded-full bg-line transition peer-checked:bg-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent after:absolute after:top-1 after:left-1 after:size-6 after:rounded-full after:bg-ink after:transition peer-checked:after:translate-x-5 peer-checked:after:bg-on-accent"
-        />
-      </label>
+      <SwitchRow
+        label="Campana entre pasos"
+        checked={bell}
+        onChange={(on) => {
+          change({ bell: on });
+          if (on) audioEngine.bell();
+        }}
+      />
     </Sheet>
   );
 }
