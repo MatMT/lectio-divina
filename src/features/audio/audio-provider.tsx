@@ -46,7 +46,7 @@ export function AudioProvider({ phase, children }: { phase: AudioPhase; children
       volume: volumes[ambient],
       muted,
       awake,
-      mixWithOthers: mode === "embed",
+      mixWithOthers: mode === "music",
     });
   }, [awake, mode, ambient, volumes, muted]);
 
@@ -74,7 +74,6 @@ export function AudioProvider({ phase, children }: { phase: AudioPhase; children
         settings={settings}
         muted={muted}
         onToggleMute={toggleMute}
-        ended={phase === "ended"}
       />
     </Context>
   );

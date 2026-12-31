@@ -9,7 +9,7 @@ export const AMBIENT_LABELS: Record<Ambient, string> = {
   brown: "Ruido marrón cálido",
 };
 
-export const AUDIO_MODES = ["ambient", "embed", "silence"] as const;
+export const AUDIO_MODES = ["ambient", "music", "silence"] as const;
 export type AudioMode = (typeof AUDIO_MODES)[number];
 
 export type AudioSettings = {
@@ -34,8 +34,10 @@ function parse(raw: unknown): AudioSettings {
     const value = data.volumes?.[key];
     return typeof value === "number" && value >= 0 && value <= 1 ? value : DEFAULTS.volumes[key];
   };
+  // Así se llamaba el modo Música en la primera versión.
+  const savedMode = (data.mode as string) === "embed" ? "music" : data.mode;
   return {
-    mode: AUDIO_MODES.find((mode) => mode === data.mode) ?? DEFAULTS.mode,
+    mode: AUDIO_MODES.find((mode) => mode === savedMode) ?? DEFAULTS.mode,
     ambient: AMBIENTS.find((id) => id === data.ambient) ?? DEFAULTS.ambient,
     volumes: { rain: volume("rain"), wind: volume("wind"), brown: volume("brown") },
     link: typeof data.link === "string" ? data.link : "",

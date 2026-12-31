@@ -1,10 +1,13 @@
 "use client";
 
+import { Download } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { RowButton } from "@/components/ui/row-button";
 import { Screen } from "@/components/ui/screen";
 import { DEFAULT_APPEARANCE } from "@/features/appearance/appearance-model";
 import { appearanceStore } from "@/features/appearance/appearance-store";
+import { useInstall } from "@/features/install/use-install";
 import { MAX_NAME, parseAge, profileStore } from "./profile-store";
 
 /** Desde esta edad la letra empieza en «Grande», si nadie la ha ajustado. */
@@ -15,6 +18,7 @@ export function ProfileScreen({ onBack }: { onBack: () => void }) {
   const [name, setName] = useState(() => profileStore.get().name);
   const [age, setAge] = useState(() => String(profileStore.get().age ?? ""));
   const [error, setError] = useState("");
+  const install = useInstall();
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -85,6 +89,16 @@ export function ProfileScreen({ onBack }: { onBack: () => void }) {
           <Button type="submit">Guardar</Button>
         </div>
       </form>
+      {install.available && (
+        <div className="mt-8 border-t border-line">
+          <RowButton
+            icon={Download}
+            label="Instalar en tu pantalla de inicio"
+            onClick={install.start}
+          />
+        </div>
+      )}
+      {install.sheet}
     </Screen>
   );
 }

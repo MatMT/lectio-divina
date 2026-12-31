@@ -14,11 +14,11 @@ import {
   type AudioMode,
   type AudioSettings,
 } from "./audio-settings";
-import { EmbedPanel } from "./embed-panel";
+import { MusicPanel } from "./music-panel";
 
 const MODE_LABELS: Record<AudioMode, string> = {
   ambient: "Ambiente",
-  embed: "Música",
+  music: "Música",
   silence: "Silencio",
 };
 
@@ -30,17 +30,9 @@ type AudioSheetProps = {
   settings: AudioSettings;
   muted: boolean;
   onToggleMute: () => void;
-  ended: boolean;
 };
 
-export function AudioSheet({
-  open,
-  onClose,
-  settings,
-  muted,
-  onToggleMute,
-  ended,
-}: AudioSheetProps) {
+export function AudioSheet({ open, onClose, settings, muted, onToggleMute }: AudioSheetProps) {
   const { mode, ambient, volumes, link, bell } = settings;
   const volume = volumes[ambient];
 
@@ -103,14 +95,8 @@ export function AudioSheet({
             </div>
           </>
         )}
-        {mode === "embed" && (
-          <EmbedPanel
-            key={link}
-            link={link}
-            onLinkChange={(next) => change({ link: next })}
-            muted={muted}
-            ended={ended}
-          />
+        {mode === "music" && (
+          <MusicPanel key={link} link={link} onLinkChange={(next) => change({ link: next })} />
         )}
         {mode === "silence" && <p className="py-3 text-muted">Sin música ni ambiente.</p>}
       </div>

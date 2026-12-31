@@ -8,7 +8,7 @@ type Desired = {
   muted: boolean;
   /** False cuando no hace falta audio: se suspende para ahorrar batería. */
   awake: boolean;
-  /** True si suena un reproductor externo con el que hay que convivir. */
+  /** True si suena música de otra app con la que hay que convivir. */
   mixWithOthers: boolean;
 };
 
@@ -114,10 +114,10 @@ class AudioEngine {
     const { context, master, volume, desired } = this;
     if (!context || !master || !volume) return;
 
-    // "playback" suena aunque el iPhone esté en modo silencio; "ambient" no
-    // interrumpe al reproductor de Spotify o Apple Music.
+    // "playback" suena aunque el iPhone esté en modo silencio, pero detiene la
+    // música de otras apps. Con "auto", la campana convive con la app de Spotify.
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-    if (session) session.type = desired.mixWithOthers ? "ambient" : "playback";
+    if (session) session.type = desired.mixWithOthers ? "auto" : "playback";
 
     const now = context.currentTime;
     master.gain.setTargetAtTime(desired.muted ? 0 : 1, now, 0.08);

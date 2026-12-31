@@ -7,6 +7,8 @@ import { RowButton } from "@/components/ui/row-button";
 import { AppearanceButton } from "@/features/appearance/appearance-provider";
 import { useAudio } from "@/features/audio/audio-provider";
 import { AMBIENT_LABELS } from "@/features/audio/audio-settings";
+import { InstallBanner } from "@/features/install/install-banner";
+import { useInstall } from "@/features/install/use-install";
 import { profileStore } from "@/features/profile/profile-store";
 import { updateProgress, type ActiveRoute } from "@/features/routes/routes-store";
 import { useToday } from "@/lib/use-today";
@@ -37,13 +39,14 @@ export function SetupScreen({
   onOpenRoute,
 }: SetupScreenProps) {
   const { settings, openSheet } = useAudio();
+  const install = useInstall();
   const ownDurations = durationSettings.useStore();
   const { date, greeting } = useToday();
   const { name } = profileStore.useStore();
   const following = active && !draft.free ? active : null;
   const sound = {
     ambient: AMBIENT_LABELS[settings.ambient],
-    embed: "Música",
+    music: "Música",
     silence: "Silencio",
   }[settings.mode];
 
@@ -138,10 +141,12 @@ export function SetupScreen({
       </div>
 
       <div className="safe-bottom pointer-events-none sticky bottom-0 bg-linear-to-t from-ground from-75% to-transparent pt-6 lg:mx-auto lg:w-full lg:max-w-md">
+        {install.available && <InstallBanner onInstall={install.start} />}
         <Button onClick={onBegin} className="pointer-events-auto">
           Iniciar oración
         </Button>
       </div>
+      {install.sheet}
     </main>
   );
 }

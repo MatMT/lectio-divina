@@ -24,11 +24,12 @@ src/
   features/
     setup/             Inicio: lectura de hoy, intención y duración
     session/           Pasos, temporizador, controles y cierre
-    audio/             Sonidos sintetizados, campana, Spotify y Apple Music
+    audio/             Sonidos sintetizados, campana y playlists
     journal/           Cuaderno espiritual
     routes/            Rutas de lectura: biblioteca, buscador, avance, editor y link/QR
     appearance/        Panel Aa: tamaño, interlineado y temas
     profile/           Nombre y edad, opcionales
+    install/           Aviso y pasos para instalar la app
     backup/            Exportar e importar en JSON
   lib/                 localStorage, Wake Lock y formatos
 scripts/               Service worker e íconos
@@ -49,6 +50,10 @@ Una ruta propia viaja comprimida dentro del link, después de `#ruta=`; esa part
 
 Las variantes están en `src/features/session/questions.ts`. Al iniciar se sortea una por paso, sin repetir las de la oración anterior.
 
+## Playlists
+
+Las sugeridas están en `src/features/audio/playlists.ts`. Son de terceros: si una desaparece o cambia, basta con reemplazar su `path`.
+
 ## Temas
 
 Los colores están en `src/app/globals.css`, nombrados por su función (`ground`, `ink`, `accent`...). Si cambias un fondo, cámbialo también en `src/features/appearance/appearance-model.ts`, que lo usa para la barra de estado.
@@ -63,7 +68,7 @@ En el iPhone o iPad: Safari, Compartir, Agregar a inicio.
 
 - **Pantalla encendida:** requiere iOS 16.4 en Safari y 18.4 con la app en la pantalla de inicio.
 - **Vibración:** Safari no la ofrece a las páginas web. En iPhone el cambio de paso se marca con la campana.
-- **Spotify y Apple Music:** sin sesión iniciada en el reproductor suenan fragmentos. Su volumen solo se controla con los botones del equipo. Silenciar pausa Spotify; a Apple Music lo descarga, porque no ofrece una forma de pausarlo.
-- **Modo silencio del iPhone:** los sonidos de ambiente suenan igual. Con música incrustada, la campana sí respeta el modo silencio.
+- **Spotify y Apple Music:** la música suena en su propia app, con la cuenta de cada persona. Lectio convive con ella, pero no puede pausarla ni cambiar su volumen.
+- **Modo silencio del iPhone:** los sonidos de ambiente suenan igual. En modo Música, la campana puede no oírse con el teléfono en silencio.
 - **Links compartidos:** iOS los abre en Safari, no en la app instalada. Para llevar la ruta a la app, se copia el link y se pega en Rutas de lectura, «Agregar desde un link».
 - **Cuaderno y rutas:** se guardan solo en ese dispositivo, y Safari y la app instalada tienen datos separados. Safari puede borrar los datos de sitios que no se visitan en 7 días; la app instalada no tiene ese límite.
