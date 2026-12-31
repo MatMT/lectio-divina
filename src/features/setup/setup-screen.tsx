@@ -52,7 +52,10 @@ export function SetupScreen({
   }[settings.mode];
 
   return (
-    <main className="safe-x safe-top mx-auto flex min-h-dvh w-full max-w-md animate-appear flex-col md:justify-center lg:max-w-4xl">
+    <main
+      data-phone
+      className="safe-x safe-top mx-auto flex min-h-dvh w-full max-w-md animate-appear flex-col md:justify-center lg:max-w-4xl"
+    >
       <header className="pb-8">
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-[0.9375rem] font-medium text-muted">Lectio Divina</h1>

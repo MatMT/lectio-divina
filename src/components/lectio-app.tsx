@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AppearanceProvider } from "@/features/appearance/appearance-provider";
 import { audioEngine } from "@/features/audio/audio-engine";
 import { AudioProvider } from "@/features/audio/audio-provider";
@@ -28,6 +28,8 @@ import { SessionScreen } from "@/features/session/session-screen";
 import { EMPTY_DRAFT, planPrayer, type Prayer } from "@/features/setup/prayer";
 import { durationSettings } from "@/features/setup/session-settings";
 import { SetupScreen } from "@/features/setup/setup-screen";
+import { isWatch } from "@/features/watch/detect-watch";
+import { WatchApp } from "@/features/watch/watch-app";
 import { WelcomeScreen } from "@/features/welcome/welcome-screen";
 import { welcomeStore } from "@/features/welcome/welcome-store";
 
@@ -61,7 +63,14 @@ async function viewForToken(token: string): Promise<View> {
   return owned ? { name: "route", id: owned.id } : { name: "received", route: shared.route, token };
 }
 
+const neverChanges = () => () => {};
+
 export function LectioApp() {
+  const watch = useSyncExternalStore(neverChanges, isWatch, () => false);
+  return watch ? <WatchApp /> : <PhoneApp />;
+}
+
+function PhoneApp() {
   const [view, setView] = useState<View>(SETUP);
   const [draft, setDraft] = useState(EMPTY_DRAFT);
   const [commitment, setCommitment] = useState("");

@@ -69,13 +69,8 @@ const SECTIONS: Section[] = [
   },
 ];
 
-type SourcesLinkProps = { label?: string; className?: string };
-
 /** Enlace que abre las fuentes sin salir de la pantalla. */
-export function SourcesLink({
-  label = "¿De dónde surge este método?",
-  className = "",
-}: SourcesLinkProps) {
+export function SourcesLink({ className = "" }: { className?: string }) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   return (
@@ -85,7 +80,7 @@ export function SourcesLink({
         onClick={() => setOpen(true)}
         className={`min-h-12 text-accent active:opacity-70 ${className}`}
       >
-        {label}
+        ¿De dónde surge este método?
       </button>
       <Sheet open={open} onClose={close} title="De dónde surge">
         {SECTIONS.map(({ title, text, sources }) => (

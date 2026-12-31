@@ -4,7 +4,6 @@ import { ChevronRight, Link2, Plus, Search } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Screen } from "@/components/ui/screen";
 import { BackupPanel } from "@/features/backup/backup-panel";
-import { SourcesLink } from "@/features/welcome/sources";
 import { AddLinkSheet } from "./add-link-sheet";
 import { dayLabel, isFinished, type Moment, type ReadingRoute } from "./route-model";
 import { searchRoutes } from "./route-search";
@@ -152,7 +151,6 @@ export function RoutesScreen({ onBack, onOpen, onCreate, onToken }: RoutesScreen
         <Link2 size="1.375rem" strokeWidth={1.75} aria-hidden />
         Agregar desde un link
       </button>
-      <SourcesLink label="De dónde salen estas rutas" className="w-full text-left" />
       <BackupPanel />
       <AddLinkSheet open={pasting} onClose={closePaste} onToken={onToken} />
     </Screen>

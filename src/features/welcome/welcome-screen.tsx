@@ -41,7 +41,6 @@ import {
 import { STEPS } from "@/features/session/steps";
 import { distribute } from "@/features/setup/durations";
 import { durationSettings } from "@/features/setup/session-settings";
-import { SourcesLink } from "./sources";
 import { EXPERIENCES, GOALS, recommend, type Experience, type Goal } from "./welcome-model";
 import { guideStore, welcomeStore } from "./welcome-store";
 
@@ -164,7 +163,6 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
               </div>
               {title("Ora con la Palabra, paso a paso")}
               {lead("No necesitas experiencia.")}
-              <SourcesLink className="mt-4" />
             </div>
           ),
           actions: <Button onClick={next}>Comenzar</Button>,
@@ -259,10 +257,6 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
                   </li>
                 ))}
               </ol>
-              <SourcesLink
-                label="Origen del método y Biblias en línea"
-                className="mt-4 text-left"
-              />
             </>
           ),
           actions: <Button onClick={next}>Continuar</Button>,
@@ -343,7 +337,6 @@ export function WelcomeScreen({ onDone, onOpenRoutes }: WelcomeScreenProps) {
               Ahora sigues «{current.route.name}». Su avance se guarda.
             </p>
           )}
-          <SourcesLink label="¿De dónde salen las rutas?" className="mt-2" />
         </>
       ),
       actions: (

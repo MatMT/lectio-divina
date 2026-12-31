@@ -35,6 +35,14 @@
     }
   }
 
+  --animate-flash: flash 1600ms ease-out;
+
+  @keyframes flash {
+    from {
+      opacity: 0.55;
+    }
+  }
+
   @keyframes breathe {
     50% {
       opacity: 0.55;
@@ -118,6 +126,11 @@
 
   /* Primera visita: el inicio no asoma antes de la bienvenida. */
   html[data-welcome="pending"] body {
+    visibility: hidden;
+  }
+
+  /* En un reloj, el inicio del teléfono no llega a verse. */
+  html[data-watch] [data-phone] {
     visibility: hidden;
   }
 

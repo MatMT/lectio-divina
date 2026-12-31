@@ -33,6 +33,8 @@ class AudioEngine {
 
   /** iOS solo permite iniciar audio desde un toque: llamar en el manejador del clic. */
   unlock = (): Promise<void> => {
+    // Los navegadores de reloj pueden no tener audio web.
+    if (typeof AudioContext === "undefined") return Promise.resolve();
     if (!this.context) {
       const context = new AudioContext();
       this.context = context;
@@ -50,6 +52,11 @@ class AudioEngine {
     this.sync();
     return resumed;
   };
+
+  /** False si el navegador no tiene audio web o no lo dejó empezar. */
+  get running(): boolean {
+    return this.context?.state === "running";
+  }
 
   update(next: Desired) {
     const wasAwake = this.desired.awake;

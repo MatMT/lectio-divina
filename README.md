@@ -30,6 +30,7 @@ src/
     appearance/        Panel Aa: tamaño, interlineado y temas
     profile/           Nombre y edad, opcionales
     install/           Aviso y pasos para instalar la app
+    watch/             Versión para pantallas de reloj
     welcome/           Bienvenida, ruta recomendada y fuentes del método
     backup/            Exportar e importar en JSON
   lib/                 localStorage, Wake Lock y formatos
@@ -54,6 +55,10 @@ Una ruta propia viaja comprimida dentro del link, después de `#ruta=`; esa part
 ## Bienvenida
 
 Sale una sola vez, al abrir la app en un dispositivo sin datos, y se puede omitir. Se vuelve a ver desde Tu perfil. Las respuestas, la ruta y los minutos que recomienda cada una están en `src/features/welcome/welcome-model.ts`; las fuentes, en `sources.tsx`. La guía breve de cada paso (`plain` y `short`) está en `src/features/session/steps.ts`.
+
+## Reloj
+
+En una pantalla de reloj, la misma dirección muestra solo los cinco pasos, el temporizador y el sonido. Para verla en otro dispositivo, abre la página con `#reloj` al final. El Apple Watch no trae Safari: hace falta una app con navegador, y de ella depende que haya sonido y que siga con la muñeca abajo. No usa rutas ni guarda en el cuaderno.
 
 ## Preguntas de cada paso
 
