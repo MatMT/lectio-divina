@@ -1,0 +1,46 @@
+# Lectio Divina
+
+Acompañante para la oración nocturna en cinco pasos: Lectio, Meditatio, Oratio, Contemplatio y Actio. Es una PWA hecha con Next.js, React y Tailwind. Funciona sin servidor: todo ocurre en el dispositivo.
+
+## Uso
+
+| Comando | Qué hace |
+| --- | --- |
+| `npm run dev` | Desarrollo en http://localhost:3000 (sin modo sin conexión) |
+| `npm run build` | Genera el sitio estático en `out/`, con su service worker |
+| `npm run preview` | Sirve `out/` en http://localhost:4830 |
+| `npm test` | Pruebas del temporizador, el reparto de minutos y los enlaces |
+| `npm run lint` / `npm run typecheck` | Revisión de código y tipos |
+| `npm run icons` | Vuelve a dibujar los íconos |
+
+## Estructura
+
+```
+src/
+  app/                 Página, metadatos, manifest y estilos globales
+  components/
+    lectio-app.tsx     Cambia entre inicio, sesión, cierre y cuaderno
+    ui/                Botones y panel inferior reutilizables
+  features/
+    setup/             Inicio: cita, intención y duración
+    session/           Pasos, temporizador, controles y cierre
+    audio/             Sonidos sintetizados, campana, Spotify y Apple Music
+    journal/           Cuaderno espiritual
+  lib/                 localStorage, Wake Lock y formatos
+scripts/               Service worker e íconos
+tests/                 Pruebas de la lógica pura
+```
+
+## Publicar
+
+Importa el repositorio en Vercel (ya trae su `vercel.json`) o copia `out/` a cualquier alojamiento con **HTTPS**, en la raíz del dominio. Sin HTTPS, iOS no permite Wake Lock ni el modo sin conexión.
+
+En el iPhone o iPad: Safari, Compartir, Agregar a inicio.
+
+## Límites de iOS
+
+- **Pantalla encendida:** requiere iOS 16.4 en Safari y 18.4 con la app en la pantalla de inicio.
+- **Vibración:** Safari no la ofrece a las páginas web. En iPhone el cambio de paso se marca con la campana.
+- **Spotify y Apple Music:** sin sesión iniciada en el reproductor suenan fragmentos. Su volumen solo se controla con los botones del equipo. Silenciar pausa Spotify; a Apple Music lo descarga, porque no ofrece una forma de pausarlo.
+- **Modo silencio del iPhone:** los sonidos de ambiente suenan igual. Con música incrustada, la campana sí respeta el modo silencio.
+- **Cuaderno:** se guarda solo en ese dispositivo, y Safari y la app instalada tienen cuadernos separados. Safari puede borrar los datos de sitios que no se visitan en 7 días; la app instalada no tiene ese límite.
