@@ -26,9 +26,11 @@ export type RoutesState = {
   custom: ReadingRoute[];
   progress: Record<string, RouteProgress>;
   activeId: string | null;
+  /** Orden elegido para rutas de la biblioteca: posiciones originales de sus días. */
+  order: Record<string, number[]>;
 };
 
-export const EMPTY_ROUTES: RoutesState = { custom: [], progress: {}, activeId: null };
+export const EMPTY_ROUTES: RoutesState = { custom: [], progress: {}, activeId: null, order: {} };
 export const MAX_DAYS = 60;
 export const EMPTY_DAY: RouteDay = { title: "", passage: "", question: "" };
 export const LIMITS = { name: 60, description: 200, title: 80, passage: 80, question: 240 };
@@ -131,8 +133,48 @@ export function parseRoutesState(raw: unknown): RoutesState {
       if (parsed) progress[id] = parsed;
     }
   }
+  const order: RoutesState["order"] = {};
+  if (isRecord(raw.order)) {
+    for (const [id, value] of Object.entries(raw.order)) {
+      if (ID.test(id) && Array.isArray(value) && isPermutation(value)) order[id] = value;
+    }
+  }
   const activeId = typeof raw.activeId === "string" && ID.test(raw.activeId) ? raw.activeId : null;
-  return { custom, progress, activeId };
+  return { custom, progress, activeId, order };
+}
+
+function isPermutation(order: unknown[]): order is number[] {
+  return order.length <= MAX_DAYS && order.every((_, index) => order.includes(index));
+}
+
+/** La ruta con el orden elegido. Si la ruta cambió de largo, vuelve al original. */
+export function applyOrder(route: ReadingRoute, order: number[] | undefined): ReadingRoute {
+  if (order?.length !== route.days.length) return route;
+  return { ...route, days: order.map((index) => route.days[index]) };
+}
+
+function moveItem<T>(items: T[], from: number, to: number): T[] {
+  const next = [...items];
+  next.splice(to, 0, ...next.splice(from, 1));
+  return next;
+}
+
+/** Mueve un día. Las rutas propias cambian ellas mismas; las demás guardan solo su orden. */
+export function moveDay(
+  state: RoutesState,
+  route: ReadingRoute,
+  from: number,
+  to: number,
+): RoutesState {
+  if (state.custom.some(({ id }) => id === route.id)) {
+    return upsertRoute(state, { ...route, days: moveItem(route.days, from, to) });
+  }
+  const saved = state.order[route.id];
+  const current = saved?.length === route.days.length ? saved : route.days.map((_, i) => i);
+  const next = moveItem(current, from, to);
+  const order = { ...state.order, [route.id]: next };
+  if (next.every((value, index) => value === index)) delete order[route.id];
+  return { ...state, order };
 }
 
 /** Marca un día como hecho. Al terminar el último, la ruta deja de estar activa. */
@@ -156,6 +198,7 @@ export function upsertRoute(state: RoutesState, route: ReadingRoute): RoutesStat
   const progress = state.progress[route.id];
   if (!progress || progress.day < route.days.length) return { ...state, custom };
   return {
+    ...state,
     custom,
     progress: { ...state.progress, [route.id]: { ...progress, day: route.days.length } },
     activeId: state.activeId === route.id ? null : state.activeId,
@@ -166,6 +209,7 @@ export function deleteRoute(state: RoutesState, id: string): RoutesState {
   const progress = { ...state.progress };
   delete progress[id];
   return {
+    ...state,
     custom: state.custom.filter((route) => route.id !== id),
     progress,
     activeId: state.activeId === id ? null : state.activeId,

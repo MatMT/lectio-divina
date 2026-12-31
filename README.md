@@ -40,6 +40,10 @@ tests/                 Pruebas de la lógica pura
 
 La biblioteca está en `src/features/routes/library.json`. Cada ruta tiene `id`, `name`, `description`, `moment` (`night`, `morning` o `any`) y `days`; cada día, `title`, `passage` y `question` (la pregunta para Meditatio, que puede quedar vacía). No cambies el `id` de una ruta publicada: con él se guarda el avance.
 
+Las citas de «Arrepentimiento y perdón», «Sanación» y «Ayuda en la dificultad» salen de las lecturas que el Leccionario católico propone para la remisión de los pecados y la reconciliación, para los enfermos y para cualquier necesidad ([misas rituales](https://catholic-resources.org/Lectionary/2002USL-Masses-Rituals.htm), [misas por diversas necesidades](https://catholic-resources.org/Lectionary/2002USL-Masses-Various.htm)). Algunas están abreviadas; los títulos y las preguntas son propios.
+
+En cada ruta se puede cambiar el orden de las lecturas pendientes. De las rutas de la biblioteca se guarda solo el orden (`order`); una ruta reordenada se comparte completa.
+
 El avance se marca al terminar Actio y no depende de la fecha. Las rutas propias, el avance y el cuaderno se exportan e importan en un solo JSON. Importar solo suma: nunca borra ni reemplaza lo que hay en el dispositivo.
 
 ### Compartir

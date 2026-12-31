@@ -38,17 +38,17 @@ export function AudioProvider({ phase, children }: { phase: AudioPhase; children
 
   // En el inicio solo suena mientras el panel está abierto, como prueba.
   const awake = phase === "live" || (phase === "idle" && sheetOpen);
-  const { mode, ambient, volumes } = settings;
+  const { mode, ambient, volume } = settings;
 
   useEffect(() => {
     audioEngine.update({
       ambient: awake && mode === "ambient" ? ambient : null,
-      volume: volumes[ambient],
+      volume,
       muted,
       awake,
       mixWithOthers: mode === "music",
     });
-  }, [awake, mode, ambient, volumes, muted]);
+  }, [awake, mode, ambient, volume, muted]);
 
   const openSheet = useCallback(() => {
     void audioEngine.unlock();

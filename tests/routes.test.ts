@@ -3,8 +3,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { mergeBackup, parseBackup, serializeBackup } from "../src/features/backup/backup-model.ts";
 import {
+  applyOrder,
   completeDay,
   EMPTY_ROUTES,
+  moveDay,
   parsePassageList,
   parseRoute,
   parseRoutesState,
@@ -39,7 +41,7 @@ const entry = (id: string, date: string) => ({
 test("la biblioteca es válida y tiene las duraciones pedidas", () => {
   assert.deepEqual(
     library.map(({ days }) => days.length),
-    [7, 7, 7, 14, 30],
+    [7, 7, 7, 7, 7, 7, 14, 30],
   );
   for (const item of library) {
     assert.deepEqual(parseRoute(item), item);
@@ -80,6 +82,47 @@ test("acortar una ruta propia ajusta el progreso", () => {
   assert.equal(state.progress.a.day, 3);
   assert.equal(state.activeId, null);
   assert.equal(state.custom.length, 1);
+});
+
+test("reordenar la biblioteca guarda solo el orden y se puede deshacer", () => {
+  const original = library[0];
+  const passages = (item: ReadingRoute) => item.days.map(({ passage }) => passage);
+  let state = moveDay(EMPTY_ROUTES, original, 0, 2);
+  let shown = applyOrder(original, state.order[original.id]);
+  assert.deepEqual(state.order[original.id], [1, 2, 0, 3, 4, 5, 6]);
+  assert.equal(passages(shown)[2], passages(original)[0]);
+  assert.deepEqual(parseRoutesState(JSON.parse(JSON.stringify(state))), state);
+  state = moveDay(state, shown, 6, 0);
+  shown = applyOrder(original, state.order[original.id]);
+  assert.deepEqual([...passages(shown)].sort(), [...passages(original)].sort());
+  state = moveDay(moveDay(state, shown, 0, 6), shown, 2, 0);
+  assert.deepEqual(state.order, {});
+});
+
+test("reordenar una ruta propia conserva su avance", () => {
+  const item = route("a", 4);
+  const before = completeDay(upsertRoute(EMPTY_ROUTES, item), item, 0);
+  const state = moveDay(before, item, 3, 1);
+  assert.deepEqual(
+    state.custom[0].days.map(({ passage }) => passage),
+    ["Juan 1", "Juan 4", "Juan 2", "Juan 3"],
+  );
+  assert.equal(state.progress.a.day, 1);
+  assert.deepEqual(state.order, {});
+});
+
+test("ignora un orden dañado o de otro largo", () => {
+  const { order } = parseRoutesState({ order: { a: [0, 0], b: [2, 1], c: "x", d: [1, 0] } });
+  assert.deepEqual(order, { d: [1, 0] });
+  assert.equal(applyOrder(library[0], [1, 0]), library[0]);
+});
+
+test("importar no cambia el orden de una ruta ya empezada", () => {
+  const item = route("a", 3);
+  const mine = { journal: [], routes: completeDay(EMPTY_ROUTES, item, 0) };
+  const order = { a: [2, 1, 0], b: [1, 0] };
+  const theirs = { journal: [], routes: { ...EMPTY_ROUTES, order } };
+  assert.deepEqual(mergeBackup(mine, theirs).data.routes.order, { b: [1, 0] });
 });
 
 test("la copia va y vuelve igual", () => {

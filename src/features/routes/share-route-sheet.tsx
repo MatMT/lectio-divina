@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { encodeRoute, MAX_QR_LINK, routeLink } from "./route-link";
 import type { ReadingRoute } from "./route-model";
-import { LIBRARY } from "./routes-store";
+import { LIBRARY, routesStore } from "./routes-store";
 
 type ShareRouteSheetProps = { open: boolean; onClose: () => void; route: ReadingRoute };
 
@@ -18,8 +18,10 @@ export function ShareRouteSheet({ open, onClose, route }: ShareRouteSheetProps) 
   useEffect(() => {
     if (!open) return;
     let stale = false;
-    const inLibrary = LIBRARY.some(({ id }) => id === route.id);
-    encodeRoute(route, inLibrary).then(
+    // Con otro orden viaja entera, para que llegue como se ve aquí.
+    const original =
+      LIBRARY.some(({ id }) => id === route.id) && !routesStore.get().order[route.id];
+    encodeRoute(route, original).then(
       (token) => {
         if (stale) return;
         setStatus("");

@@ -27,7 +27,7 @@ export function ReceivedRouteScreen({ route, token, onClose, onSaved }: Received
 
   if (!route) {
     return (
-      <Screen title="No se pudo abrir la ruta" onBack={onClose}>
+      <Screen title="No se pudo abrir la ruta" onBack={onClose} backLabel="Volver a las rutas">
         <p className="reading pb-6 text-muted">
           El link está incompleto o dañado. Pide que te lo envíen de nuevo.
         </p>
@@ -46,7 +46,7 @@ export function ReceivedRouteScreen({ route, token, onClose, onSaved }: Received
   }
 
   return (
-    <Screen title={route.name} onBack={onClose}>
+    <Screen title={route.name} onBack={onClose} backLabel="Volver a las rutas">
       <p className="reading -mt-2 pb-5 text-[1.0625rem] text-muted">
         {route.description || "Te compartieron esta ruta de lectura."}
       </p>

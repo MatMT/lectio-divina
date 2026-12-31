@@ -91,11 +91,17 @@ export function SetupScreen({
                 onKeyDown={(event) => event.key === "Enter" && event.currentTarget.blur()}
                 className="field"
               />
+              {active && (
+                <p className="reading mt-3 text-[0.9375rem] text-muted">
+                  Solo para esta oración. Tu ruta te espera donde la dejaste.
+                </p>
+              )}
               <div className="mt-4 border-b border-line">
                 {active ? (
                   <RowButton
                     icon={Undo2}
-                    label="Volver a la ruta"
+                    label="Volver a mi ruta"
+                    value={active.route.name}
                     onClick={() => onChange({ ...draft, free: false })}
                   />
                 ) : (

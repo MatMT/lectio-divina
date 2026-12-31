@@ -15,7 +15,8 @@ export type AudioMode = (typeof AUDIO_MODES)[number];
 export type AudioSettings = {
   mode: AudioMode;
   ambient: Ambient;
-  volumes: Record<Ambient, number>;
+  /** De 0 a 1, el mismo para todos los sonidos de ambiente. */
+  volume: number;
   link: string;
   bell: boolean;
 };
@@ -23,23 +24,23 @@ export type AudioSettings = {
 const DEFAULTS: AudioSettings = {
   mode: "ambient",
   ambient: "rain",
-  volumes: { rain: 0.5, wind: 0.5, brown: 0.5 },
+  volume: 0.5,
   link: "",
   bell: true,
 };
 
 function parse(raw: unknown): AudioSettings {
   const data = (raw ?? {}) as Partial<AudioSettings>;
-  const volume = (key: Ambient) => {
-    const value = data.volumes?.[key];
-    return typeof value === "number" && value >= 0 && value <= 1 ? value : DEFAULTS.volumes[key];
-  };
+  const ambient = AMBIENTS.find((id) => id === data.ambient) ?? DEFAULTS.ambient;
+  // Antes cada sonido tenía su volumen: se conserva el del elegido.
+  const saved = data as { volumes?: Partial<Record<Ambient, unknown>> };
+  const volume = data.volume ?? saved.volumes?.[ambient];
   // Así se llamaba el modo Música en la primera versión.
   const savedMode = (data.mode as string) === "embed" ? "music" : data.mode;
   return {
     mode: AUDIO_MODES.find((mode) => mode === savedMode) ?? DEFAULTS.mode,
-    ambient: AMBIENTS.find((id) => id === data.ambient) ?? DEFAULTS.ambient,
-    volumes: { rain: volume("rain"), wind: volume("wind"), brown: volume("brown") },
+    ambient,
+    volume: typeof volume === "number" && volume >= 0 && volume <= 1 ? volume : DEFAULTS.volume,
     link: typeof data.link === "string" ? data.link : "",
     bell: typeof data.bell === "boolean" ? data.bell : true,
   };

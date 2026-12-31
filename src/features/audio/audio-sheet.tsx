@@ -33,8 +33,7 @@ type AudioSheetProps = {
 };
 
 export function AudioSheet({ open, onClose, settings, muted, onToggleMute }: AudioSheetProps) {
-  const { mode, ambient, volumes, link, bell } = settings;
-  const volume = volumes[ambient];
+  const { mode, ambient, volume, link, bell } = settings;
 
   function change(patch: Partial<AudioSettings>) {
     void audioEngine.unlock();
@@ -85,10 +84,8 @@ export function AudioSheet({ open, onClose, settings, muted, onToggleMute }: Aud
                 min={0}
                 max={100}
                 value={Math.round(volume * 100)}
-                aria-label={`Volumen de ${AMBIENT_LABELS[ambient]}`}
-                onChange={(event) =>
-                  change({ volumes: { ...volumes, [ambient]: Number(event.target.value) / 100 } })
-                }
+                aria-label="Volumen del ambiente"
+                onChange={(event) => change({ volume: Number(event.target.value) / 100 })}
                 className="slider"
                 style={{ "--fill": `${volume * 100}%` } as CSSProperties}
               />

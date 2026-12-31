@@ -1,11 +1,13 @@
 import { createPersistedStore } from "@/lib/persisted-store";
 import library from "./library.json";
 import {
+  applyOrder,
   completeDay,
   defaultProgress,
   deleteRoute,
   EMPTY_ROUTES,
   isFinished,
+  moveDay,
   parseRoutesState,
   upsertRoute,
   type ReadingRoute,
@@ -21,9 +23,14 @@ export const routesStore = createPersistedStore<RoutesState>(
   parseRoutesState,
 );
 
+/** La biblioteca, con el orden que la persona haya elegido. */
+export function libraryRoutes(state: RoutesState): ReadingRoute[] {
+  return LIBRARY.map((route) => applyOrder(route, state.order[route.id]));
+}
+
 export function findRoute(state: RoutesState, id: string | null): ReadingRoute | null {
   if (id === null) return null;
-  return [...LIBRARY, ...state.custom].find((route) => route.id === id) ?? null;
+  return [...libraryRoutes(state), ...state.custom].find((route) => route.id === id) ?? null;
 }
 
 export function progressOf(state: RoutesState, route: ReadingRoute): RouteProgress {
@@ -58,6 +65,11 @@ export function leaveRoute() {
 
 export function markDayDone(route: ReadingRoute, index: number) {
   routesStore.set(completeDay(routesStore.get(), route, index));
+}
+
+/** Devuelve false si el dispositivo no lo guardó. */
+export function reorderRoute(route: ReadingRoute, from: number, to: number): boolean {
+  return routesStore.set(moveDay(routesStore.get(), route, from, to));
 }
 
 /** Devuelve false si el dispositivo no la guardó. */

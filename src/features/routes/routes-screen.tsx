@@ -7,7 +7,7 @@ import { BackupPanel } from "@/features/backup/backup-panel";
 import { AddLinkSheet } from "./add-link-sheet";
 import { dayLabel, isFinished, type Moment, type ReadingRoute } from "./route-model";
 import { searchRoutes } from "./route-search";
-import { LIBRARY, progressOf, routesStore } from "./routes-store";
+import { LIBRARY, libraryRoutes, progressOf, routesStore } from "./routes-store";
 
 const MOMENT_LABELS: Record<Moment, string> = {
   night: "Noche",
@@ -29,8 +29,9 @@ export function RoutesScreen({ onBack, onOpen, onCreate, onToken }: RoutesScreen
   const [query, setQuery] = useState("");
   const [pasting, setPasting] = useState(false);
   const closePaste = useCallback(() => setPasting(false), []);
+  const library = libraryRoutes(state);
   const searching = query.trim() !== "";
-  const matches = searching ? searchRoutes([...state.custom, ...LIBRARY], query) : [];
+  const matches = searching ? searchRoutes([...state.custom, ...library], query) : [];
   const matchedDay = new Map(matches.map(({ route, day }) => [route.id, day]));
 
   function status(route: ReadingRoute): string | null {
@@ -129,7 +130,7 @@ export function RoutesScreen({ onBack, onOpen, onCreate, onToken }: RoutesScreen
           {LENGTHS.map((length) =>
             list(
               `${length} días`,
-              LIBRARY.filter(({ days }) => days.length === length),
+              library.filter(({ days }) => days.length === length),
             ),
           )}
         </>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Copy, Pencil, Share, Trash2 } from "lucide-react";
+import { ArrowUpDown, Check, Copy, Pencil, Share, Trash2 } from "lucide-react";
 import { useCallback, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Screen } from "@/components/ui/screen";
@@ -10,12 +10,14 @@ import { DurationPicker } from "@/features/setup/duration-picker";
 import { RouteProgressLine } from "./route-progress-line";
 import { isFinished, type ReadingRoute } from "./route-model";
 import { ShareRouteSheet } from "./share-route-sheet";
+import { SortableDays } from "./sortable-days";
 import {
   followRoute,
   leaveRoute,
   LIBRARY,
   progressOf,
   removeRoute,
+  reorderRoute,
   routesStore,
   updateProgress,
 } from "./routes-store";
@@ -34,12 +36,16 @@ export function RouteScreen({ route, onBack, onFollow, onEdit }: RouteScreenProp
   const [deleting, setDeleting] = useState(false);
   const cancel = useCallback(() => setDeleting(false), []);
   const [sharing, setSharing] = useState(false);
+  const [sorting, setSorting] = useState(false);
+  const [failed, setFailed] = useState(false);
   const closeShare = useCallback(() => setSharing(false), []);
 
   const progress = progressOf(state, route);
   const active = state.activeId === route.id;
   const finished = isFinished(route, progress);
   const own = !LIBRARY.some(({ id }) => id === route.id);
+  // Terminada, vuelve a empezar desde la primera: ya se puede mover todo.
+  const locked = finished ? 0 : progress.day;
   const unit = progress.rhythm === "night" ? "Noche" : "Día";
 
   function follow(day?: number) {
@@ -91,47 +97,80 @@ export function RouteScreen({ route, onBack, onFollow, onEdit }: RouteScreenProp
         />
       </section>
 
-      <h2 className="text-[0.9375rem] text-muted">Lecturas</h2>
-      <p className="pb-1 text-[0.9375rem] text-muted">Toca una para rezar con ella.</p>
-      <ol>
-        {route.days.map((day, index) => {
-          const done = index < progress.day;
-          const next = index === progress.day;
-          return (
-            <li key={index} className="border-b border-line">
-              <button
-                type="button"
-                onClick={() => follow(index)}
-                aria-current={next ? "step" : undefined}
-                className="flex w-full items-baseline gap-4 py-3.5 text-left active:opacity-70"
-              >
-                <span
-                  className={`w-[1.75em] shrink-0 text-right tabular-nums ${next ? "text-accent" : "text-muted"}`}
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h2 className="text-[1.0625rem] font-medium">Lecturas</h2>
+        <button
+          type="button"
+          onClick={() => setSorting(!sorting)}
+          className="flex min-h-12 items-center gap-2 text-accent active:opacity-70"
+        >
+          {sorting ? (
+            <Check size="1.25rem" strokeWidth={1.75} aria-hidden />
+          ) : (
+            <ArrowUpDown size="1.25rem" strokeWidth={1.75} aria-hidden />
+          )}
+          {sorting ? "Listo" : "Cambiar el orden"}
+        </button>
+      </div>
+      <p className="pb-1 text-[0.9375rem] text-muted">
+        {sorting
+          ? locked > 0
+            ? "Arrastra desde los puntos. Las que ya rezaste se quedan en su lugar."
+            : "Arrastra desde los puntos."
+          : "Toca una para rezar con ella."}
+      </p>
+      {failed && (
+        <p role="alert" className="reading pb-2 text-[0.9375rem]">
+          No se pudo guardar el orden en este dispositivo.
+        </p>
+      )}
+      {sorting ? (
+        <SortableDays
+          days={route.days}
+          locked={locked}
+          onMove={(from, to) => setFailed(!reorderRoute(route, from, to))}
+        />
+      ) : (
+        <ol>
+          {route.days.map((day, index) => {
+            const done = index < progress.day;
+            const next = index === progress.day;
+            return (
+              <li key={index} className="border-b border-line">
+                <button
+                  type="button"
+                  onClick={() => follow(index)}
+                  aria-current={next ? "step" : undefined}
+                  className="flex w-full items-baseline gap-4 py-3.5 text-left active:opacity-70"
                 >
-                  <span className="sr-only">{unit} </span>
-                  {index + 1}
-                </span>
-                <span className="min-w-0 flex-1 wrap-anywhere">
-                  <span className={`block ${done ? "text-muted" : ""}`}>
-                    {day.passage || "Lectura libre"}
+                  <span
+                    className={`w-[1.75em] shrink-0 text-right tabular-nums ${next ? "text-accent" : "text-muted"}`}
+                  >
+                    <span className="sr-only">{unit} </span>
+                    {index + 1}
                   </span>
-                  {day.title && (
-                    <span className="block text-[0.9375rem] text-muted">{day.title}</span>
+                  <span className="min-w-0 flex-1 wrap-anywhere">
+                    <span className={`block ${done ? "text-muted" : ""}`}>
+                      {day.passage || "Lectura libre"}
+                    </span>
+                    {day.title && (
+                      <span className="block text-[0.9375rem] text-muted">{day.title}</span>
+                    )}
+                  </span>
+                  {done && (
+                    <Check
+                      size="1.25rem"
+                      strokeWidth={1.75}
+                      className="shrink-0 self-center text-muted"
+                      aria-label="Rezada"
+                    />
                   )}
-                </span>
-                {done && (
-                  <Check
-                    size="1.25rem"
-                    strokeWidth={1.75}
-                    className="shrink-0 self-center text-muted"
-                    aria-label="Rezada"
-                  />
-                )}
-              </button>
-            </li>
-          );
-        })}
-      </ol>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      )}
 
       <div className="pt-5">
         <button

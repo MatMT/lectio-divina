@@ -20,6 +20,12 @@ export function parseBackup(text: string): AppData | null {
   }
 }
 
+/** El orden y el avance van juntos: con avance propio, se ignora el orden de la copia. */
+function mergeOrder(current: RoutesState, incoming: RoutesState): RoutesState["order"] {
+  const added = Object.entries(incoming.order).filter(([id]) => !current.progress[id]);
+  return { ...Object.fromEntries(added), ...current.order };
+}
+
 /**
  * Suma la copia a lo que ya hay. Nunca borra ni reemplaza: si algo existe en
  * los dos lados, se queda lo de este dispositivo.
@@ -36,6 +42,7 @@ export function mergeBackup(current: AppData, incoming: AppData) {
     routes: {
       custom: [...current.routes.custom, ...custom],
       progress: { ...incoming.routes.progress, ...current.routes.progress },
+      order: mergeOrder(current.routes, incoming.routes),
       activeId: current.routes.activeId ?? incoming.routes.activeId,
     },
   };

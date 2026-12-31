@@ -129,6 +129,135 @@
     ]
   },
   {
+    "id": "arrepentimiento",
+    "name": "Arrepentimiento y perdón",
+    "description": "Para volver a Dios con confianza, o preparar la confesión.",
+    "moment": "night",
+    "days": [
+      {
+        "title": "Buscar al Señor",
+        "passage": "Isaías 55, 6-9",
+        "question": "¿Qué me ha alejado de Dios en este tiempo?"
+      },
+      {
+        "title": "Volver de todo corazón",
+        "passage": "Joel 2, 12-18",
+        "question": "¿Qué parte de mi corazón me cuesta entregarle?"
+      },
+      {
+        "title": "Un corazón puro",
+        "passage": "Salmo 51",
+        "question": "¿Qué le pido a Dios que limpie en mí?"
+      },
+      {
+        "title": "Caminar en la luz",
+        "passage": "1 Juan 1, 5-10",
+        "question": "¿Qué falta puedo reconocer hoy sin excusas?"
+      },
+      {
+        "title": "Tus pecados son perdonados",
+        "passage": "Mateo 9, 1-8",
+        "question": "¿Qué me paraliza y necesito poner ante Jesús?"
+      },
+      {
+        "title": "El amor de quien fue perdonado",
+        "passage": "Lucas 7, 36-50",
+        "question": "¿Cómo le muestro mi gratitud por su perdón?"
+      },
+      {
+        "title": "El padre que sale al encuentro",
+        "passage": "Lucas 15, 11-32",
+        "question": "¿Creo de verdad que Dios me espera con alegría?"
+      }
+    ]
+  },
+  {
+    "id": "sanacion",
+    "name": "Sanación",
+    "description": "Para la enfermedad y las heridas. Acompaña el cuidado médico, no lo reemplaza.",
+    "moment": "any",
+    "days": [
+      {
+        "title": "Fuerza para las manos cansadas",
+        "passage": "Isaías 35, 1-10",
+        "question": "¿Qué parte de mí necesita oír: «no temas»?"
+      },
+      {
+        "title": "¿Qué quieres que haga por ti?",
+        "passage": "Marcos 10, 46-52",
+        "question": "Si Jesús me hiciera hoy esa pregunta, ¿qué le respondería?"
+      },
+      {
+        "title": "Una palabra tuya",
+        "passage": "Mateo 8, 5-17",
+        "question": "¿Por quién, o por qué herida, le pido hoy?"
+      },
+      {
+        "title": "No olvidar sus beneficios",
+        "passage": "Salmo 103",
+        "question": "¿Qué cuidado de Dios puedo agradecer aun en el dolor?"
+      },
+      {
+        "title": "Barro en los ojos",
+        "passage": "Juan 9, 1-7",
+        "question": "¿Qué culpa cargo por un dolor que no es un castigo?"
+      },
+      {
+        "title": "Renovarse por dentro",
+        "passage": "2 Corintios 4, 16-18",
+        "question": "¿Qué se renueva en mí aunque el cuerpo se canse?"
+      },
+      {
+        "title": "Orar unos por otros",
+        "passage": "Santiago 5, 13-16",
+        "question": "¿A quién puedo pedirle que ore conmigo?"
+      }
+    ]
+  },
+  {
+    "id": "ayuda",
+    "name": "Ayuda en la dificultad",
+    "description": "Para cuando el problema pesa y no se ve la salida.",
+    "moment": "any",
+    "days": [
+      {
+        "title": "Levantar los ojos",
+        "passage": "Salmo 123",
+        "question": "¿Hacia dónde miro primero cuando algo me supera?"
+      },
+      {
+        "title": "Su bondad se renueva cada mañana",
+        "passage": "Lamentaciones 3, 17-26",
+        "question": "¿Qué recuerdo de Dios me devuelve la esperanza?"
+      },
+      {
+        "title": "Pidan, busquen, llamen",
+        "passage": "Mateo 7, 7-11",
+        "question": "¿Qué necesito y todavía no me atrevo a pedir?"
+      },
+      {
+        "title": "La paciencia en la prueba",
+        "passage": "Santiago 1, 2-4",
+        "question": "¿Qué puede madurar en mí en medio de esto?"
+      },
+      {
+        "title": "Orar sin desanimarse",
+        "passage": "Lucas 18, 1-8",
+        "question": "¿Qué oración he dejado de hacer por cansancio?"
+      },
+      {
+        "title": "Nada nos separará de su amor",
+        "passage": "Romanos 8, 31-39",
+        "question": "¿Qué temo que me aparte del amor de Dios?"
+      },
+      {
+        "title": "Él secará toda lágrima",
+        "passage": "Apocalipsis 21, 1-7",
+        "question": "¿Qué lágrima le confío hoy?"
+      }
+    ]
+  },
+  {
     "id": "evangelio-de-juan",
     "name": "Encuentros en el Evangelio de Juan",
     "description": "Catorce encuentros con Jesús, uno cada día.",
